@@ -1,0 +1,40 @@
+info:
+  name: Actualizar contraseña 200OK
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/auth/me/cambio-contrasena
+  body:
+    type: json
+    data: |-
+      {
+        "contrasenaAntigua" : "Prueba12$",
+        "contrasenaNueva" : "Clie1234@",
+        "confirmarContrasena" : "Clie1234@"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Cambio de contraseña correcto: devuelve 204 No Content", function () {
+            const response = res.getBody();
+
+            expect(res.getStatus()).to.equal(204);
+
+            expect(response).to.be.oneOf([null, ""]);
+
+            expect(res.getHeader("Content-Length")).to.satisfy(function (value) {
+                return value === undefined || value === "0";
+            });
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

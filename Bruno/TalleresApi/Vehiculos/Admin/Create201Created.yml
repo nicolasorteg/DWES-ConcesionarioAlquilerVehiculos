@@ -1,0 +1,35 @@
+info:
+  name: Create201Created
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/vehiculos
+  body:
+    type: json
+    data: |-
+      {
+        "matricula": "9807XCZ",
+        "marcaId": 4,
+        "modelo": "Passat Variant",
+        "acriss": "FKMD",
+        "categoria": "furgoneta",
+        "concesionarioId": 2,
+        "color": "Azul",
+        "combustible": "Diesel",
+        "maletero": 650,
+        "numeroPlazas": 5,
+        "autonomia": 1000,
+        "estado": "Disponible",
+        "precioPorDia": 55,
+        "activo": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

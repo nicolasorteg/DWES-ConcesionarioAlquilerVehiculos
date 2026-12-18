@@ -1,0 +1,29 @@
+info:
+  name: Catalogo200Ok
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://{{host}}:{{port}}/api/vehiculos/catalogo?recogida=2027-01-15T10:00:00&devolucion=2027-01-21T09:00:00&pageSize=10&currentPage=1
+  params:
+    - name: recogida
+      value: 2027-01-15T10:00:00
+      type: query
+    - name: devolucion
+      value: 2027-01-21T09:00:00
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
+    - name: currentPage
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

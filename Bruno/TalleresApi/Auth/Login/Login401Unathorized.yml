@@ -1,0 +1,31 @@
+info:
+  name: Login401Unathorized
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://{{host}}:{{port}}/api/auth/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "operario@alquiler.com",
+        "contraseña": "ContraseñaIncorrecta"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Devuelve 401 Unauthorized cuando el usuario no está autenticado", function () {
+            expect(res.getStatus()).to.equal(401);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
