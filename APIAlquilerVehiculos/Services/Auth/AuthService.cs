@@ -4,42 +4,41 @@ using System.Security.Cryptography;
 using System.Text;
 using APIAlquilerVehiculos.Dtos.Auth;
 using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Email;
-using APIAlquilerVehiculos.Models;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Repositories.Clientes;
 using APIAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace APIAlquilerVehiculos.Services.Auth;
 
 /// <summary>
-/// 
+/// Servicio encargado de gestionar los procesos de autenticación y administración de cuentas de usuario,
+/// incluyendo el registro, inicio de sesión, cambio de contraseña y gestión de sesiones.
 /// </summary>
-/// <param name="validatorSignupAsync"></param>
-/// <param name="userManager"></param>
-/// <param name="signInManager"></param>
-/// <param name="dbContext"></param>
-/// <param name="configuration"></param>
-/// <param name="logger"></param>
-public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<UsuarioContrasenaDto> validatorCambioPassAsync,  UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, AppDbContext dbContext, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail) : IAuthService
+/// <param name="validatorSignupAsync">Validador de los datos proporcionados durante el registro de un usuario.</param>
+/// <param name="validatorCambioPassAsync">Validador de los datos proporcionados durante el cambio de contraseña.</param>
+/// <param name="userManager">Servicio de ASP.NET Core Identity para gestionar los servicios CRUD de usuarios, contraseñas y roles.</param>
+/// <param name="signInManager">Servicio de ASP.NET Core Identity para gestionar los procesos de inicio y cierre de sesión.</param>
+/// <param name="repoClient">Repositorio encargado de gestionar las operaciones de persistencia y consulta de los datos de los clientes.</param>
+/// <param name="configuration">Configuración de la aplicación para acceder a los parámetros definidos.</param>
+/// <param name="logger">Registrador de eventos para realizar el seguimiento de las operaciones y errores del servicio.</param>
+/// <param name="cache">Servicio encargado de gestionar el almacenamiento y recuperación de datos en caché.</param>
+/// <param name="notificationEmail">Servicio encargado del envío de notificaciones por correo electrónico.</param>
+/// <param name="unitOfWork">Unidad de trabajo encargada de coordinar las operaciones de persistencia y gestionar las transacciones.</param>
+public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<UsuarioContrasenaDto> validatorCambioPassAsync,  UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, IClienteRepository repoClient, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail, IUnitOfWork unitOfWork) : IAuthService
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
     
     private static string CacheKey(long id) => $"auth:{id}";
     
-    /// <summary>
-    /// Registra un nuevo cliente guardando el registro y creando el nuevo usuario Cliente 
-    /// </summary>
-    /// <param name="request">DTO de petición datos y contraseña del cliente.</param>
-    /// <returns>Devuelve los datos del cliente sin la contraseña</returns>
+    /// <inheritdoc />
    public async Task<Result<UsuarioResponseDto, DomainError>> SignupAsync(SignupDto request, CancellationToken cancellationToken)
     {
         var emailMejor = request.Email.Trim().ToLowerInvariant();
@@ -58,10 +57,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
         var nieNorm = request.Nie?.Trim().ToUpperInvariant();
         var pasaporteNorm = request.Pasaporte?.Trim().ToUpperInvariant();
         
-        if (await dbContext.Clientes.AnyAsync(c =>
-                (dniNorm != null && c.Dni == dniNorm) ||
-                (nieNorm != null && c.Nie == nieNorm) ||
-                (pasaporteNorm != null && c.Pasaporte == pasaporteNorm), cancellationToken))
+        if (await repoClient.DocumentExistsAsync(dniNorm, nieNorm, pasaporteNorm, cancellationToken))
         {
             var docDuplicado = dniNorm ?? nieNorm ?? pasaporteNorm ?? string.Empty;
             return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.DuplicateDocument(docDuplicado));
@@ -75,11 +71,11 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
                 AuthErrors.DuplicateEmail(emailMejor)
             );
         }
-        
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
         try
         {
+            await unitOfWork.BeginTransactionAsync(cancellationToken);
+            
             var user = new Usuario
             {
                 UserName = emailMejor,
@@ -91,7 +87,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
             var result = await userManager.CreateAsync(user, request.Contraseña);
             if (!result.Succeeded)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                await unitOfWork.RollbackTransactionAsync(cancellationToken);
                 var erroresIdentity = result.Errors.Select(e => e.Description).ToList();
                 logger.LogWarning("Error de registro de Cliente");
                 return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.IdentityError(erroresIdentity)
@@ -101,7 +97,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
             var roleResult = await userManager.AddToRoleAsync(user, Roles.Cliente);
             if (!roleResult.Succeeded)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                await unitOfWork.RollbackTransactionAsync(cancellationToken);
                 logger.LogError("No se pudo asignar el rol {Rol} al usuario {UserId}", Roles.Cliente, user.Id);
 
                 return Result.Failure<UsuarioResponseDto, DomainError>(
@@ -123,9 +119,8 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
                 IsActivo = true
             };
 
-            dbContext.Clientes.Add(cliente);
-            await dbContext.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            await repoClient.CreateAsync(cliente, cancellationToken);
+            await unitOfWork.CommitTransactionAsync(cancellationToken);
 
             logger.LogInformation("Cliente {ClienteId} y Usuario {UserId} registrados correctamente", cliente.Id, user.Id);
 
@@ -166,20 +161,13 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
         }
         catch (Exception ex)
         {
-            await transaction.RollbackAsync(cancellationToken);
+            await unitOfWork.RollbackTransactionAsync(cancellationToken);
             logger.LogError(ex, "Error inesperado durante el registro del cliente");
             return Result.Failure<UsuarioResponseDto, DomainError>(AuthErrors.ErrorServer("Error inesperado durante el registro del cliente"));
         }
     }
 
-    /// <summary>
-    /// Autentica a un usuario con su correo electrónico y contraseña, verificando (ya sea usuario o trabajador) no haya sido dada de baja lógica.
-    /// </summary>
-    /// <param name="request">Email y contrasseña de usuario</param>
-    /// <returns>
-    /// Devuelve un token y su fecha de expicción, ademas de datos del usuario.
-    /// Si no da errores 
-    /// </returns>
+    /// <inheritdoc />
     public async Task<Result<AuthResponseDto, DomainError>> LoginAsync(LoginDto request, CancellationToken cancellationToken)
     {
         // Cargamos Usuario junto con Cliente y Trabajador para evitar NullReferenceException y comprobar IsActivo
@@ -270,12 +258,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
         return Result.Success<AuthResponseDto, DomainError>(new AuthResponseDto(tokenString, expiresAt, usuarioDto));
     }
     
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="request"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc />
     public async Task<Result<string, DomainError>> RecuperarContrasena(RecuperarContrasenaDto request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim();
@@ -305,7 +288,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
        
         
         //Cambiar contraseña a una aleatoria siguiendo los principios requeridos de esta
-        // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, ?, @, #...) - Mínimo de caracteres (8)
+        // Al menos un número (0-9) - Al menos una minúscula (a-z) - Al menos una mayúscula (A-Z) - Al menos un carácter especial (!, @, #...) - Mínimo de caracteres (8)
         var nuevaContra = NuevaContrasena();
         
         // token de para reemplazar el hash
@@ -333,11 +316,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
     }
 
 
-    /// <summary>
-    /// Se obtiene la información del perfil propio
-    /// </summary>
-    /// <param name="principal">Es el contexto de la seguridad</param>
-    /// <returns>Devuelve los datos del usuario</returns>
+    /// <inheritdoc />
     public async Task<Result<UsuarioResponseDto, DomainError>> GetCurrentUserAsync(ClaimsPrincipal principal, CancellationToken cancellationToken)
     {
         var userIdStr = principal.FindFirstValue(ClaimTypes.NameIdentifier) 
@@ -460,7 +439,6 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
 
 
     #region Metodos privados
-
     /// <summary>
     /// Generamos una nueva contraseña con los requisitos necesarios
     /// </summary>
@@ -478,7 +456,6 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
 
         // Elige una longitud aleatoria entre 8 y 12 (el 13 no se incluye)
         var longitud = RandomNumberGenerator.GetInt32(8, 13);
-
         var c = new char[longitud];
 
         // 1 de cada tipo obligatorio
@@ -488,18 +465,13 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
         c[3] = caracteres[RandomNumberGenerator.GetInt32(caracteres.Length)];
 
         // Rellena el resto hasta la longitud elegida
-        for (var i = 4; i < longitud; i++)
-        {
-            c[i] = todos[RandomNumberGenerator.GetInt32(todos.Length)];
-        }
+        for (var i = 4; i < longitud; i++) { c[i] = todos[RandomNumberGenerator.GetInt32(todos.Length)]; }
 
         // Mezcla los caracteres
         RandomNumberGenerator.Shuffle(c);
-
         var nuevaContra = new string(c);
         return nuevaContra;//Ejemplo: R5!pL3&n --> Contraseña segura
     }
-
     #endregion
     
 }

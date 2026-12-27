@@ -71,9 +71,11 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
         return cliente;
     }
 
-    // La creación del cliente es donde el signup de Auth
-    // Si pusieramos Post de Add cliente duplicariamos funcionalidad
-    // Alo mejor se podria llegar a poer para un trabajador cliente, pero con el registro es más que suficiente.
+    public async Task<Cliente> CreateAsync(Cliente cliente, CancellationToken ct = default) {
+        db.Clientes.Add(cliente);
+        await db.SaveChangesAsync(ct);
+        return cliente;
+    }
 
     /// <summary>
     /// Actualizar datos del cliente
@@ -105,33 +107,6 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
         return cliente;
     }
     
-    /// <summary>
-    /// Actualizar estado del cliente de baja a activo
-    /// Acceso único por el Administrador
-    /// </summary>
-    /// <param name="cliente">cliente actual</param>
-    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns>Devuelve el cliente renovado</returns>
-    public async Task<Cliente?> UpdatePartialAsync(long id, CancellationToken cancellationToken = default)
-    {
-        var cliente = await db.Clientes
-            .IgnoreQueryFilters()
-            .Include(c => c.Usuario)
-            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
-
-        if (cliente is null)
-        {
-            return null;
-        }
-        
-        cliente.IsActivo = true;
-        cliente.DeletedAt = null;
-        cliente.UpdatedAt = DateTime.UtcNow;
-        
-        await db.SaveChangesAsync(cancellationToken);
-        
-        return cliente;
-    }
     
     /// <summary>
     /// Dar de baja logica un cliente
@@ -183,6 +158,18 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
                             || r.Estado == Estado.Confirmada
                             || r.Estado == Estado.EnCurso));
 
+
+    /// <inheritdoc />
+    public async Task<bool> DocumentExistsAsync(string? dni, string? nie, string? pasaporte,
+        CancellationToken cancellationToken)
+    {
+        return await db.Clientes.AnyAsync(c =>
+                (dni != null && c.Dni == dni) ||
+                (nie != null && c.Nie == nie) ||
+                (pasaporte != null && c.Pasaporte == pasaporte),
+            cancellationToken);
+    }
+    
     /// <summary>
     /// Ordenación para consultar los clientes según el campo y la dirección indicados.
     /// </summary>
