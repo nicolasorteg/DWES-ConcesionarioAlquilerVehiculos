@@ -67,7 +67,7 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
     /// <returns>Devuelve los datos especificos del cliente</returns>
     public async Task<Cliente?> FindByUserId(long id, CancellationToken cancellationToken = default)
     {
-        var cliente = await db.Clientes.AsNoTracking().FirstOrDefaultAsync(f => f.IdUsuario == id, cancellationToken);
+        var cliente = await db.Clientes.AsNoTracking().Include(c => c.Usuario).FirstOrDefaultAsync(f => f.IdUsuario == id, cancellationToken);
         return cliente;
     }
 
