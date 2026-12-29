@@ -17,7 +17,7 @@ using Microsoft.EntityFrameworkCore;
 namespace APIAlquilerVehiculos.Services.Clientes;
 
 public class ClienteService(IClienteRepository repository, IValidator<UpdateClienteDto> validatorUpdateAsync, ILogger<ClienteService> logger, UserManager<Usuario> userManager,
-    AppDbContext dbContext,
+    IUnitOfWork unitOfWork,
     ICache cache) : IClienteService
 {
     private static string CacheKey(long id) => $"cliente:{id}";
@@ -119,12 +119,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         var nieNorm = updatedCliente.Nie?.Trim().ToUpperInvariant();
         var pasaporteNorm = updatedCliente.Pasaporte?.Trim().ToUpperInvariant();
         
-        if (await dbContext.Clientes.AnyAsync(c =>
-                c.Id != id && (
-                    (dniNorm != null && c.Dni == dniNorm) ||
-                    (nieNorm != null && c.Nie == nieNorm) ||
-                    (pasaporteNorm != null && c.Pasaporte == pasaporteNorm)
-                ), cancellationToken))
+        if (await repository.DocumentExistsByIdAsync(id, dniNorm, nieNorm, pasaporteNorm, cancellationToken))
         {
             var docDuplicado = dniNorm ?? nieNorm ?? pasaporteNorm ?? string.Empty;
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.DuplicateDocument(docDuplicado));
@@ -139,10 +134,11 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
                 ClienteErrors.DuplicateEmail(updatedCliente.Email)
             );
         }
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
         try
         {
+            await unitOfWork.BeginTransactionAsync(cancellationToken);
+            
             //Convertimos el RequestDTO al Modelo y validamos, si es null salta error
             var clienteModel = ClienteMapper.UpdateEntity(updatedCliente, id);
 
@@ -150,7 +146,8 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
             var cliente = await repository.UpdateAsync(id, clienteModel, cancellationToken);
             if (cliente == null)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                await unitOfWork.RollbackTransactionAsync(cancellationToken);
+                logger.LogWarning("Error de registro de Cliente");
                 return Result.Failure<ClienteDto, DomainError>(ClienteErrors.NotFound(id));
             }
 
@@ -158,12 +155,12 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
             var identityResult = await SincronizarUsuarioAsync(clienteActual, updatedCliente);
             if (!identityResult.Succeeded)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                await unitOfWork.RollbackTransactionAsync(cancellationToken);
                 return Result.Failure<ClienteDto, DomainError>(
                     ClienteErrors.IdentityError(identityResult.Errors.Select(e => e.Description)));
             }
 
-            await transaction.CommitAsync(cancellationToken);
+            await unitOfWork.CommitTransactionAsync(cancellationToken);
             await cache.RemoveAsync(CacheKey(id));
 
             //Transformamos a ResponseDTO
@@ -176,14 +173,14 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
         catch (DbUpdateException ex)
         {
             logger.LogError(ex, "Error al cargar cliente por duplicados");
-            await transaction.RollbackAsync(cancellationToken);
+            await unitOfWork.RollbackTransactionAsync(cancellationToken);
             return Result.Failure<ClienteDto, DomainError>(ClienteErrors.DuplicateDniOrEmail());
         }
 
         catch (Exception ex)
         {
             logger.LogError(ex, "Error al cargar cliente");
-            await transaction.RollbackAsync(cancellationToken);
+            await unitOfWork.RollbackTransactionAsync(cancellationToken);
             return Result.Failure<ClienteDto, DomainError>(
                 ClienteErrors.ErrorServer("Error inesperado al modificar el cliente"));
         }
@@ -195,7 +192,7 @@ public class ClienteService(IClienteRepository repository, IValidator<UpdateClie
     /// <param name="principal">Contexto de la seguridad para buscar el usuario que inició sesión</param>
     /// <param name="id">Identificador del cliente a dar de baja</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns>No devuleve nada si ha salido todo correcto</returns>
+    /// <returns>No devuleve nada si esta todo correcto</returns>
     public async Task<UnitResult<DomainError>> DeleteAsync(ClaimsPrincipal principal, long id, CancellationToken cancellationToken = default)
     {
         //Comprobamos que el Id existe, si no salta error

@@ -83,4 +83,16 @@ public interface IClienteRepository
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns></returns>
     Task<bool> DocumentExistsAsync(string? dni, string? nie, string? pasaporte, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Comprobamos que no halla otros documentos de identidad de otros clientes y exceptuamos el cliente del identificador
+    /// </summary>
+    /// <param name="id">Identificador del cliente</param>
+    /// <param name="dni">Documento de identidad del cliente</param>
+    /// <param name="nie">Número de identidad de extranjero del cliente</param>
+    /// <param name="pasaporte">Pasaporte del cliente</param>
+    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns></returns>
+    Task<bool> DocumentExistsByIdAsync(long id, string? dni, string? nie, string? pasaporte,
+        CancellationToken cancellationToken = default);
 }

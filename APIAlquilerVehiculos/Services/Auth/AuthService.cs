@@ -8,6 +8,7 @@ using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Email;
 using APIAlquilerVehiculos.Models.Usuarios;
 using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.Users;
 using APIAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 using FluentValidation;
@@ -31,7 +32,7 @@ namespace APIAlquilerVehiculos.Services.Auth;
 /// <param name="cache">Servicio encargado de gestionar el almacenamiento y recuperación de datos en caché.</param>
 /// <param name="notificationEmail">Servicio encargado del envío de notificaciones por correo electrónico.</param>
 /// <param name="unitOfWork">Unidad de trabajo encargada de coordinar las operaciones de persistencia y gestionar las transacciones.</param>
-public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<UsuarioContrasenaDto> validatorCambioPassAsync,  UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, IClienteRepository repoClient, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail, IUnitOfWork unitOfWork) : IAuthService
+public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<UsuarioContrasenaDto> validatorCambioPassAsync,  UserManager<Usuario> userManager, SignInManager<Usuario> signInManager, IClienteRepository repoClient, IUsuariosRepository repoUser, IConfiguration configuration, ILogger<AuthService> logger, ICache cache, INotificationEmailService notificationEmail, IUnitOfWork unitOfWork) : IAuthService
 {
     // UserManager<User> ==> gestiona CRUD de usuarios (crear, buscar, actualizar, eliminar, gestionar roles)
     // SignInManager<User> ==> gestiona las operaciones de login (verificar contraseña, bloqueo, login externo)
@@ -170,12 +171,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
     /// <inheritdoc />
     public async Task<Result<AuthResponseDto, DomainError>> LoginAsync(LoginDto request, CancellationToken cancellationToken)
     {
-        // Cargamos Usuario junto con Cliente y Trabajador para evitar NullReferenceException y comprobar IsActivo
-        var user = await userManager.Users
-            .IgnoreQueryFilters()
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
+        var user = await repoUser.GetUserForLoginAsync(request.Email, cancellationToken);
 
         if (user is null)
         {
@@ -270,10 +266,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
             return Result.Failure<string, DomainError>(AuthErrors.EmailNotFound());
         }
         
-        var user = await userManager.Users
-            .AsNoTracking().Include(u => u.Cliente)
-            .AsNoTracking().Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Id == usuario.Id, cancellationToken);
+        var user = await repoUser.GetUserForAuthAsync(usuario.Id, cancellationToken);
 
         if(user is null)
         {
@@ -335,10 +328,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
         }
 
         //Si no esta consultamos BD
-        var user = await userManager.Users
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        var user = await repoUser.GetUserForAuthAsync(userId, cancellationToken);
 
         if (user is null)
         {
@@ -376,10 +366,7 @@ public class AuthService(IValidator<SignupDto> validatorSignupAsync, IValidator<
             return UnitResult.Failure<DomainError>(AuthErrors.UserNotFound());
         }
         
-        var user = await userManager.Users
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        var user = await repoUser.GetUserForUpdatePassAsync(userId, cancellationToken);
 
         if (user is null)
         {

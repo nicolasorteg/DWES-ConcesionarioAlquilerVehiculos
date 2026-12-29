@@ -161,13 +161,24 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
 
     /// <inheritdoc />
     public async Task<bool> DocumentExistsAsync(string? dni, string? nie, string? pasaporte,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         return await db.Clientes.AnyAsync(c =>
                 (dni != null && c.Dni == dni) ||
                 (nie != null && c.Nie == nie) ||
                 (pasaporte != null && c.Pasaporte == pasaporte),
             cancellationToken);
+    }
+    
+    /// <inheritdoc />
+    public async Task<bool> DocumentExistsByIdAsync(long id, string? dni, string? nie, string? pasaporte,
+        CancellationToken cancellationToken = default)
+    {
+        return await db.Clientes.AnyAsync(c =>c.Id != id && (
+            (dni != null && c.Dni == dni) ||
+            (nie != null && c.Nie == nie) ||
+            (pasaporte != null && c.Pasaporte == pasaporte)
+        ), cancellationToken);
     }
     
     /// <summary>

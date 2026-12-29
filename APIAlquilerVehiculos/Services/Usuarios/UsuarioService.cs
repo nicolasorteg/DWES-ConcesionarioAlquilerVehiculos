@@ -22,7 +22,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
     /// </summary>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <param name="pageNumber">Número de pagina</param>
-    /// <param name="pageSize">Número de elemetos por pagina</param>
+    /// <param name="pageSize">Número de elementos por página</param>
     /// <returns></returns>
     public async Task<Result<PaginatedResouce<UsuarioDto>, DomainError>> GetPaginatedUsuariosAsync(
         int pageNumber,
@@ -35,7 +35,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
 
         logger.LogDebug("[SERVICE-GETPAGINATED] Recuperando usuarios. Página {PageNumber}, tamaño {PageSize}.", page, size);
 
-        // Para buscar usuarios que tambien esten dados e baja
+        // Para buscar usuarios que también esten dados e baja
         var baseQuery = userManager.Users
             .AsNoTracking()
             .IgnoreQueryFilters();
@@ -86,7 +86,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
                 x.Usuario.CreatedAt))
             .ToList();
 
-        // Calculo de páginas en total.
+        // Cálculo de páginas en total.
         var totalPages = count == 0 ? 0 : (int)Math.Ceiling(count / (double)size);
         // True solo si estás en una página posterior a la 1 y existen páginas.
         var hasPreviousPage = page > 1 && totalPages > 0;
@@ -145,7 +145,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
         ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
 
         
-        var response = Formalzar(user, rol);
+        var response = Formalizar(user, rol);
         
         await cache.SetAsync(CacheKey(id), response);
 
@@ -203,7 +203,6 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
         }
 
         await dbContext.SaveChangesAsync(cancellationToken);
-
         await cache.RemoveAsync(CacheKey(id));
         
         var rol = await (
@@ -213,7 +212,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             select r.Name
         ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
 
-        var response = Formalzar(user, rol);
+        var response = Formalizar(user, rol);
         
         logger.LogInformation("Usuario {Id} reactivado correctamente", id);
 
@@ -223,7 +222,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
 
     #region Private
 
-    private static UsuarioDetalleDto Formalzar(Usuario user, string rol)
+    private static UsuarioDetalleDto Formalizar(Usuario user, string rol)
     {
         string nombreYApellidos;
         string tipoUsuario;
