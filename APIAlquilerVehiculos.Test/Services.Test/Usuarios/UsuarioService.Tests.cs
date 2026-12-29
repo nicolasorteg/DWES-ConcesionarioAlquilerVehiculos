@@ -6,6 +6,7 @@ using APIAlquilerVehiculos.Dtos.Usuarios;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Repositories.Users;
 using APIAlquilerVehiculos.Services.Usuarios;
 using FluentAssertions;
 using Microsoft.AspNetCore.Identity;
@@ -24,6 +25,7 @@ public class UsuarioServiceTests
 {
     private PostgreSqlContainer _postgresContainer = null!;
     private AppDbContext _dbContext = null!;
+    private IUsuariosRepository _usuariosRepository = null!;
     private Mock<IdentityUserManager> _userManagerMock = null!;
     private Mock<ICache> _cacheMock = null!;
     private Mock<ILogger<UsuarioService>> _loggerMock = null!;
@@ -70,17 +72,19 @@ public class UsuarioServiceTests
 
         _loggerMock = new Mock<ILogger<UsuarioService>>();
         _cacheMock = new Mock<ICache>();
-
+        
         var storeMock = new Mock<IdentityUserStore>();
         _userManagerMock = new Mock<IdentityUserManager>(
             storeMock.Object, null!, null!, null!, null!, null!, null!, null!, null!);
 
         _userManagerMock.Setup(um => um.Users).Returns(() => _dbContext.Users.AsQueryable());
+        
+        _usuariosRepository = new UsuariosRepository(_userManagerMock.Object, _dbContext);
 
         _service = new UsuarioService(
             _loggerMock.Object,
             _userManagerMock.Object,
-            _dbContext,
+            _usuariosRepository,
             _cacheMock.Object);
     }
 

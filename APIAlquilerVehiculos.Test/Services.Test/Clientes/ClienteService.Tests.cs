@@ -32,6 +32,7 @@ public class ClienteServiceTests
     private Mock<ICache> _cacheMock = null!;
     private PostgreSqlContainer _postgresContainer = null!;
     private AppDbContext _dbContext = null!;
+    private IUnitOfWork _unitOfWork = null!;
     private ClienteService _service = null!;
 
     [OneTimeSetUp]
@@ -73,13 +74,14 @@ public class ClienteServiceTests
         await _dbContext.Database.EnsureCreatedAsync();
 
         _userManagerMock.Setup(u => u.Users).Returns(_dbContext.Users);
+        _unitOfWork = new UnitOfWork(_dbContext);
 
         _service = new ClienteService(
             _repositoryMock.Object,
             _validatorMock.Object,
             _loggerMock.Object,
-            _userManagerMock.Object,
-            _dbContext,
+            _userManagerMock.Object, 
+            _unitOfWork,
             _cacheMock.Object
         );
     }
@@ -419,7 +421,7 @@ public class ClienteServiceTests
 
         // Assert
         result.IsFailure.Should().BeTrue();
-        result.Error.Should().BeOfType<ConflictError>();
+        result.Error.Should().BeOfType<NotFoundError>();
     }
 
     [Test]

@@ -8,6 +8,8 @@ using APIAlquilerVehiculos.Dtos.Email;
 using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.Users;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Tests.Infrastructure;
@@ -33,6 +35,8 @@ private PostgreSqlContainer _postgresContainer = null!;
     private string _connectionString = null!;
 
     private AppDbContext _dbContext = null!;
+    private IUsuariosRepository _usuariosRepository = null!;
+    private IClienteRepository _clientesRepository = null!;
     private UserManager<Usuario> _userManager = null!;
     private Mock<SignInManager<Usuario>> _signInManagerMock = null!;
     private Mock<IValidator<SignupDto>> _validatorMock = null!;
@@ -41,6 +45,7 @@ private PostgreSqlContainer _postgresContainer = null!;
     private Mock<IConfiguration> _configurationMock = null!;
     private Mock<ICache> _cacheMock = null!;
     private Mock<INotificationEmailService> _notificationEmailMock = null!;
+    private IUnitOfWork _unitOfWork = null!;
     
     private AuthService _service = null!;
 
@@ -151,17 +156,24 @@ private PostgreSqlContainer _postgresContainer = null!;
 
         _configurationMock = new Mock<IConfiguration>();
         _loggerMock = new Mock<ILogger<AuthService>>();
+        
+        _usuariosRepository = new UsuariosRepository(_userManager, _dbContext);
+        _clientesRepository = new ClienteRepository(_dbContext); // Ajusta si recibe algo más
+        _unitOfWork = new UnitOfWork(_dbContext);
 
         _service = new AuthService(
             _validatorMock.Object,
             _validatorCambioPassMock.Object,
             _userManager,
             _signInManagerMock.Object,
-            _dbContext,
+            _clientesRepository,
+            _usuariosRepository,
             _configurationMock.Object,
             _loggerMock.Object,
             _cacheMock.Object,
-            _notificationEmailMock.Object);
+            _notificationEmailMock.Object,
+            _unitOfWork
+            );
     }
 
     [TearDown]

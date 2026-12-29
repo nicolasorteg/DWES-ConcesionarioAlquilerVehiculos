@@ -11,6 +11,8 @@ using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Email;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Repositories.Clientes;
+using APIAlquilerVehiculos.Repositories.Users;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Tests.Infrastructure;
@@ -35,6 +37,8 @@ public class AuthServiceTest
 {
     // Conectar con la BD Postgre
     private AppDbContext _dbContext = null!;
+    private IUsuariosRepository _usuariosRepository = null!;
+    private IClienteRepository _clientesRepository = null!; 
     
     // Se utiliza = null! en cada una para saber que cada opcion se inicializa antes de utilizarla y
     // evitar la advertencia del compilador
@@ -59,6 +63,8 @@ public class AuthServiceTest
     
     private Usuario _usuarioPrueba = null!;
     private Cliente _clientePrueba = null!;
+    
+    private IUnitOfWork _unitOfWork = null!;
     
     private AuthService _service = null!;
 
@@ -208,6 +214,9 @@ public class AuthServiceTest
             .Returns(Task.CompletedTask);
         
         _dbContext = new AppDbContext(options); // conectamos el appdbcontext al postgre
+        _usuariosRepository = new UsuariosRepository(_userManagerMock.Object, _dbContext);
+        _clientesRepository = new ClienteRepository(_dbContext); 
+        _unitOfWork = new UnitOfWork(_dbContext);
         
         // Mockeamos para que no queden logs reales
         _loggerMock = new Mock<ILogger<AuthService>>();
@@ -218,11 +227,13 @@ public class AuthServiceTest
             _validatorCambioPassMock.Object,
             _userManagerMock.Object,
             _signInManagerMock.Object,
-            _dbContext,
+            _clientesRepository,
+            _usuariosRepository,
             _configurationMock.Object,
             _loggerMock.Object,
             _cacheMock.Object,
-            _notificationEmailMock.Object
+            _notificationEmailMock.Object,
+            _unitOfWork
         );
         
         ConfigurarJwtMock();
@@ -5787,7 +5798,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, usuario.Id.ToString()));
 
         _userManagerMock.Setup(u => u.FindByIdAsync(usuario.Id.ToString())).ReturnsAsync(usuario);
-        _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Administrador });
+        _userManagerMock.Setup(u => u.GetRolesAsync(It.IsAny<Usuario>())).ReturnsAsync(new List<string> { Roles.Administrador });
 
         // Act
         var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
@@ -5818,7 +5829,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, usuario.Id.ToString()));
 
         _userManagerMock.Setup(u => u.FindByIdAsync(usuario.Id.ToString())).ReturnsAsync(usuario);
-        _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Mecanico });
+        _userManagerMock.Setup(u => u.GetRolesAsync(It.IsAny<Usuario>())).ReturnsAsync(new List<string> { Roles.Mecanico });
 
         // Act
         var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
@@ -5849,7 +5860,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
             new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, usuario.Id.ToString()));
 
         _userManagerMock.Setup(u => u.FindByIdAsync(usuario.Id.ToString())).ReturnsAsync(usuario);
-        _userManagerMock.Setup(u => u.GetRolesAsync(usuario)).ReturnsAsync(new List<string> { Roles.Operario });
+        _userManagerMock.Setup(u => u.GetRolesAsync(It.IsAny<Usuario>())).ReturnsAsync(new List<string> { Roles.Operario });
 
         // Act
         var result = await _service.GetCurrentUserAsync(principal, CancellationToken.None);
@@ -5912,7 +5923,7 @@ public async Task Login_LoginCorrecto_DevuelveLaExpiracionDelToken()
 
         _userManagerMock.Setup(u => u.FindByIdAsync(usuario.Id.ToString())).ReturnsAsync(usuario);
         _userManagerMock
-            .Setup(u => u.GetRolesAsync(usuario))
+            .Setup(u => u.GetRolesAsync(It.IsAny<Usuario>()))
             .ReturnsAsync(new List<string> { Roles.Mecanico, Roles.Administrador });
 
         // Act
