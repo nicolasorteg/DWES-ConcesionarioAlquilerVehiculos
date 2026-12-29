@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using APIAlquilerVehiculos.Dtos.Auth;
@@ -16,6 +17,7 @@ using APIAlquilerVehiculos.Repositories.Users;
 using APIAlquilerVehiculos.Services.Auth;
 using APIAlquilerVehiculos.Services.Email;
 using APIAlquilerVehiculos.Tests.Infrastructure;
+using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Authentication;
@@ -25,10 +27,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Moq;
 using Npgsql;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
+using ValidationFailure = FluentValidation.Results.ValidationFailure;
 
 namespace APIAlquilerVehiculos.Test.Services.Test.Auth;
 
@@ -2088,6 +2092,75 @@ public class AuthServiceTest
     #endregion
 
     #region TEST LOGIN
+    // +++++++++++++++++++++++++++++++++++++++ TOKEN CADUCADO ++++++++++++++++++++++++++++++++++
+    [Test]
+public async Task LoginAsync_CredencialesValidas_DevuelveTokenYDatosUsuario()
+{
+    // Arrange
+    var email = $"login-ok-{Guid.NewGuid()}@correo.com";
+    const string password = "Password123!";
+
+    var usuario = new Usuario
+    {
+        UserName = email,
+        Email = email,
+        NormalizedEmail = email.ToUpperInvariant(),
+        NormalizedUserName = email.ToUpperInvariant(),
+        PhoneNumber = "600123456",
+        EmailConfirmed = true,
+        CreatedAt = DateTime.UtcNow,
+        Cliente = new Cliente
+        {
+            Nombre = "Juan",
+            Apellidos = "Pérez",
+            Dni = "12345678Z",
+            NumeroPermisoConducir = "PERM12345",
+            FechaNacimiento = new DateTime(1990, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+            CreatedAt = DateTime.UtcNow,
+            IsActivo = true
+        }
+    };
+
+    _dbContext.Users.Add(usuario);
+    await _dbContext.SaveChangesAsync();
+
+    _userManagerMock
+        .Setup(u => u.GetRolesAsync(It.Is<Usuario>(u => u.Id == usuario.Id)))
+        .ReturnsAsync(new List<string> { Roles.Cliente });
+
+    _signInManagerMock
+        .Setup(s => s.CheckPasswordSignInAsync(
+            It.Is<Usuario>(u => u.Id == usuario.Id),
+            password,
+            true))
+        .ReturnsAsync(SignInResult.Success);
+
+    _configurationMock.Setup(c => c["Jwt:Secret"]).Returns("ClaveSuperSecretaDePruebaConMasDe32Caracteres!");
+    _configurationMock.Setup(c => c["Jwt:Issuer"]).Returns("APIAlquilerVehiculos");
+    _configurationMock.Setup(c => c["Jwt:Audience"]).Returns("APIAlquilerVehiculosClientes");
+
+    var request = new LoginDto(email, password);
+
+    // Act
+    var result = await _service.LoginAsync(request, CancellationToken.None);
+
+    // Assert
+    Assert.That(result.IsSuccess, Is.True, () => result.IsFailure ? result.Error.ToString() : string.Empty);
+    Assert.That(result.Value.Token, Is.Not.Null.And.Not.Empty);
+    Assert.That(result.Value.ExpiresAt, Is.GreaterThan(DateTime.UtcNow));
+    Assert.That(result.Value.Usuario.Id, Is.EqualTo(usuario.Id));
+    Assert.That(result.Value.Usuario.Email, Is.EqualTo(email));
+    Assert.That(result.Value.Usuario.Rol, Is.EqualTo(Roles.Cliente));
+    Assert.That(result.Value.Usuario.ClienteId, Is.EqualTo(usuario.Cliente.Id));
+
+    _signInManagerMock.Verify(
+        s => s.CheckPasswordSignInAsync(
+            It.Is<Usuario>(u => u.Id == usuario.Id),
+            password,
+            true),
+        Times.Once);
+}
+    
     // +++++++++++++++++++++++++++++++++++++++ BÚSQUEDA DE USUARIO EN LOGIN ++++++++++++++++++++++++++++++++++
 
     [Test]
