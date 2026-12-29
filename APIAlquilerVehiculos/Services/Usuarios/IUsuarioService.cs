@@ -36,14 +36,6 @@ public interface IUsuarioService
     Task<Result<UsuarioDetalleDto, DomainError>> UpdatePartialAsync(long id, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Actuaización de contraseña de usuario
-    /// </summary>
-    /// <param name="request">Contraseña antigua y contraseña nueva confirmada</param>
-    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns></returns>
-    //Task<UnitResult<DomainError>> UpdatePassword(UsuarioContraseñaDto request, CancellationToken cancellationToken);
-
-    /// <summary>
     /// Actualiza el estado del cliente, renovandolo
     /// </summary>
     /// <param name="id">Identificador del cliente a renovar</param>

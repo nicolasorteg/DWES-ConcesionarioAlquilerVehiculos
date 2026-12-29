@@ -3,14 +3,14 @@ using APIAlquilerVehiculos.Entities;
 using APIAlquilerVehiculos.Errors.Common;
 using APIAlquilerVehiculos.Errors.Usuarios;
 using APIAlquilerVehiculos.Models.Usuarios;
+using APIAlquilerVehiculos.Repositories.Users;
 using CSharpFunctionalExtensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace APIAlquilerVehiculos.Services.Usuarios;
 
-public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario> userManager,
-    AppDbContext dbContext,
+public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario> userManager,  IUsuariosRepository usuariosRepository,
     ICache cache) : IUsuarioService
 {
     
@@ -22,7 +22,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
     /// </summary>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <param name="pageNumber">Número de pagina</param>
-    /// <param name="pageSize">Número de elemetos por pagina</param>
+    /// <param name="pageSize">Número de elementos por página</param>
     /// <returns></returns>
     public async Task<Result<PaginatedResouce<UsuarioDto>, DomainError>> GetPaginatedUsuariosAsync(
         int pageNumber,
@@ -35,42 +35,10 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
 
         logger.LogDebug("[SERVICE-GETPAGINATED] Recuperando usuarios. Página {PageNumber}, tamaño {PageSize}.", page, size);
 
-        // Para buscar usuarios que tambien esten dados e baja
-        var baseQuery = userManager.Users
-            .AsNoTracking()
-            .IgnoreQueryFilters();
-
         // total de usuarios
-        var count = await baseQuery.CountAsync(cancellationToken);
-
-        //
-        var rawItems = await baseQuery
-            .OrderBy(u => u.Id)
-            .Skip((page - 1) * size)
-            .Take(size)
-            .Select(u => new
-            {
-                Usuario = u,
-                Nombre = u.Cliente != null
-                    ? u.Cliente.Nombre
-                    : (u.Trabajador != null ? u.Trabajador.Nombre : string.Empty),
-                Apellidos = u.Cliente != null
-                    ? u.Cliente.Apellidos
-                    : (u.Trabajador != null ? u.Trabajador.Apellidos : string.Empty),
-                TipoUsuario = u.Cliente != null
-                    ? "Cliente"
-                    : (u.Trabajador != null ? "Trabajador" : "Usuario"),
-                IsActivo = u.Cliente != null
-                    ? u.Cliente.IsActivo
-                    : (u.Trabajador != null ? u.Trabajador.IsActivo : true),
-                Rol = (
-                    from ur in dbContext.UserRoles
-                    join r in dbContext.Roles on ur.RoleId equals r.Id
-                    where ur.UserId == u.Id
-                    select r.Name
-                ).FirstOrDefault() ?? string.Empty
-            })
-            .ToListAsync(cancellationToken);
+        var count = await usuariosRepository.CountAsync(cancellationToken);
+        
+        var rawItems = await usuariosRepository.GetPaginatedAsync(page, size, cancellationToken);
         
         //Mapeamos respuesta
         var items = rawItems
@@ -86,15 +54,14 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
                 x.Usuario.CreatedAt))
             .ToList();
 
-        // Calculo de páginas en total.
+        // Cálculo de páginas en total.
         var totalPages = count == 0 ? 0 : (int)Math.Ceiling(count / (double)size);
         // True solo si estás en una página posterior a la 1 y existen páginas.
         var hasPreviousPage = page > 1 && totalPages > 0;
         // True si la página actual es menor que el total de páginas.
         var hasNextPage = page < totalPages;
 
-        var response = new PaginatedResouce<UsuarioDto>(
-            items, count, totalPages, hasPreviousPage, hasNextPage);
+        var response = new PaginatedResouce<UsuarioDto>(items, count, totalPages, hasPreviousPage, hasNextPage);
 
         return Result.Success<PaginatedResouce<UsuarioDto>, DomainError>(response)
             .Tap(r => logger.LogInformation(
@@ -123,12 +90,7 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             return Result.Success<UsuarioDetalleDto, DomainError>(cached);
         }
         
-        var user = await dbContext.Users
-            .IgnoreQueryFilters()
-            .AsNoTracking()
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(f => f.Id == id, cancellationToken);
+        var user =  await usuariosRepository.GetByIdAsync(id, cancellationToken);
 
         if (user is null)
         {
@@ -137,15 +99,10 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
         }
 
         
-        var rol = await (
-            from ur in dbContext.UserRoles
-            join r in dbContext.Roles on ur.RoleId equals r.Id
-            where ur.UserId == user.Id
-            select r.Name
-        ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
+        var rol = await usuariosRepository.GetRolAsync(user.Id, cancellationToken);
 
         
-        var response = Formalzar(user, rol);
+        var response = Formalizar(user, rol);
         
         await cache.SetAsync(CacheKey(id), response);
 
@@ -167,12 +124,8 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             return Result.Failure<UsuarioDetalleDto, DomainError>(UsuarioErrors.NotFound(id));
         }
 
-        var user = await userManager.Users
-            .IgnoreQueryFilters()
-            .Include(u => u.Cliente)
-            .Include(u => u.Trabajador)
-            .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
-
+        var user = await usuariosRepository.GetByIdUpdateAsync(id, cancellationToken);
+        
         if (user is null || (user.Cliente is null && user.Trabajador is null))
         {
             logger.LogWarning("Usuario {Id} o perfil asociado no encontrado", id);
@@ -202,28 +155,20 @@ public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario>
             user.Trabajador.UpdatedAt = DateTime.UtcNow;
         }
 
-        await dbContext.SaveChangesAsync(cancellationToken);
-
+        await usuariosRepository.SaveChangesAsync(cancellationToken);
         await cache.RemoveAsync(CacheKey(id));
         
-        var rol = await (
-            from ur in dbContext.UserRoles
-            join r in dbContext.Roles on ur.RoleId equals r.Id
-            where ur.UserId == user.Id
-            select r.Name
-        ).FirstOrDefaultAsync(cancellationToken) ?? string.Empty;
-
-        var response = Formalzar(user, rol);
+        var rol = await usuariosRepository.GetRolAsync(user.Id, cancellationToken);
+        var response = Formalizar(user, rol);
         
         logger.LogInformation("Usuario {Id} reactivado correctamente", id);
-
         return Result.Success<UsuarioDetalleDto, DomainError>(response);
     }
 
 
     #region Private
 
-    private static UsuarioDetalleDto Formalzar(Usuario user, string rol)
+    private static UsuarioDetalleDto Formalizar(Usuario user, string rol)
     {
         string nombreYApellidos;
         string tipoUsuario;
