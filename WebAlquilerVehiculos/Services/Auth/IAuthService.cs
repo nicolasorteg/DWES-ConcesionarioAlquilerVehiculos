@@ -17,7 +17,7 @@ public interface IAuthService
     Task<Result<UsuarioResponseDto, DomainError>> SignupAsync(SignupDto request, CancellationToken cancellationToken);
     
     /// <summary>
-    /// Autentica a un usuario con su correo electrónico y contraseña, verificando (ya sea usuario o trabajador) no haya sido dada de baja lógica.
+    /// Auténtica a un usuario con su correo electrónico y contraseña, verificando (ya sea usuario o trabajador) no haya sido dada de baja lógica.
     /// </summary>
     /// <param name="request">Email y contrasseña de usuario</param>
     /// /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
@@ -28,7 +28,7 @@ public interface IAuthService
     Task<Result<AuthResponseDto, DomainError>> LoginAsync(LoginDto request, CancellationToken cancellationToken);
     
     /// <summary>
-    /// Autentica a un usuario con su correo electrónico y contraseña, verificando (ya sea usuario o trabajador) no haya sido dada de baja lógica.
+    /// Auténtica a un usuario con su correo electrónico y contraseña, verificando (ya sea usuario o trabajador) no haya sido dada de baja lógica.
     /// </summary>
     /// <param name="request">Email del usuario</param>
     /// /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>

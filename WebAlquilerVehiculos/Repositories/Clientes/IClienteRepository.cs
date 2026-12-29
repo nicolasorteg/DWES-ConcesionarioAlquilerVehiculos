@@ -26,13 +26,21 @@ public interface IClienteRepository
     Task<Cliente?> FindByIdAsync(long id, CancellationToken cancellationToken = default);
     
     /// <summary>
-    /// 
+    /// Busca a un usuario por cliente
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="id">Identificador del usuario</param>
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns></returns>
+    /// <returns>Devuelve un cliente</returns>
     Task<Cliente?> FindByUserId(long id, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Crea un nuevo cliente en la base de datos.
+    /// </summary>
+    /// <param name="cliente">Cliente a crear</param>
+    /// /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns> Devuelve el cliente creado</returns>
+    Task<Cliente> CreateAsync(Cliente cliente, CancellationToken cancellationToken = default);
+    
     /// <summary>
     /// 
     /// </summary>
@@ -41,16 +49,6 @@ public interface IClienteRepository
     /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
     /// <returns></returns>
     Task<Cliente?> UpdateAsync(long id, Cliente updatedCliente, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    /// Actualizar estado del cliente de baja a activo
-    /// Acceso único por el Administrador
-    /// </summary>
-    /// <param name="id">identificador del cliente</param>
-    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
-    /// <returns>Devuelve el cliente renovado</returns>
-    Task<Cliente?> UpdatePartialAsync(long id, CancellationToken cancellationToken = default);
-
     
     /// <summary>
     /// Dar de baja logica un cliente
@@ -75,4 +73,26 @@ public interface IClienteRepository
     /// <param name="idCliente">Identificador del cliente</param>
     /// <returns>Devuelve true si tiene reservas aún vivas</returns>
     Task<bool> TieneReservasVivasAsync(long idCliente);
+
+    /// <summary>
+    /// Comprobamos que no halla otros documentos de identidad de otros clientes
+    /// </summary>
+    /// <param name="dni">Documento de identidad del cliente</param>
+    /// <param name="nie">Número de identidad de extranjero del cliente</param>
+    /// <param name="pasaporte">Pasaporte del cliente</param>
+    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns></returns>
+    Task<bool> DocumentExistsAsync(string? dni, string? nie, string? pasaporte, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Comprobamos que no halla otros documentos de identidad de otros clientes y exceptuamos el cliente del identificador
+    /// </summary>
+    /// <param name="id">Identificador del cliente</param>
+    /// <param name="dni">Documento de identidad del cliente</param>
+    /// <param name="nie">Número de identidad de extranjero del cliente</param>
+    /// <param name="pasaporte">Pasaporte del cliente</param>
+    /// <param name="cancellationToken">Token para cancelar la operación asíncrona</param>
+    /// <returns></returns>
+    Task<bool> DocumentExistsByIdAsync(long id, string? dni, string? nie, string? pasaporte,
+        CancellationToken cancellationToken = default);
 }
