@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.DTOs.Marcas;
+namespace WebAlquilerVehiculos.DTOs.Marcas;
 
 public class UpdateMarcaDto
 {

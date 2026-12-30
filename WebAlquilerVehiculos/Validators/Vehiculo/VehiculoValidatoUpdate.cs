@@ -1,8 +1,8 @@
-﻿using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Models.Enums;
+﻿using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Models.Enums;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Vehiculo;
+namespace WebAlquilerVehiculos.Validators.Vehiculo;
 
 public class VehiculoValidatorUpdate : AbstractValidator<VehiculoUpdateDto>
 {

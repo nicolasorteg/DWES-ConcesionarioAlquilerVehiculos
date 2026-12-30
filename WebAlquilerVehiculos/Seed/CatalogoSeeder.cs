@@ -1,8 +1,8 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.Validators.ValueGenerators;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Validators.ValueGenerators;
 using Microsoft.EntityFrameworkCore;
 
 public static class CatalogoSeeder

@@ -1,9 +1,8 @@
-﻿using System.Runtime.CompilerServices;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Validators.Auth.Documentos;
+﻿using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Mappers;
+namespace WebAlquilerVehiculos.Mappers;
 
 public static class ClienteMapper
 {

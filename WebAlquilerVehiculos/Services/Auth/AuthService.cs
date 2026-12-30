@@ -2,14 +2,14 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using APIAlquilerVehiculos.Dtos.Auth;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Email;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Dtos.Auth;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Email;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
@@ -17,7 +17,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
-namespace APIAlquilerVehiculos.Services.Auth;
+namespace WebAlquilerVehiculos.Services.Auth;
 
 /// <summary>
 /// 

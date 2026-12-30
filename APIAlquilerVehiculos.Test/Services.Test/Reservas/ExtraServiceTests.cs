@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
+namespace WebAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class ExtraServiceTests

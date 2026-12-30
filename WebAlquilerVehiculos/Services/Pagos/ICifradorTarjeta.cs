@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.Services.Pagos;
+namespace WebAlquilerVehiculos.Services.Pagos;
 
 public interface ICifradorTarjeta
 {

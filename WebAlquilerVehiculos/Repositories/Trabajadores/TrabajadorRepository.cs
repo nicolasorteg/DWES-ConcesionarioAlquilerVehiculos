@@ -1,9 +1,9 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.EntityFrameworkCore;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Repositories.Trabajadores;
+namespace WebAlquilerVehiculos.Repositories.Trabajadores;
 
 public class TrabajadorRepository(AppDbContext db) : ITrabajadorRepository {
     

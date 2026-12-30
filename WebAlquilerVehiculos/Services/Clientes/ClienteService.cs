@@ -1,20 +1,20 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Dtos;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Mappers;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Clientes;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Dtos;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Mappers;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Clientes;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Services.Clientes;
+namespace WebAlquilerVehiculos.Services.Clientes;
 
 public class ClienteService(IClienteRepository repository, IValidator<UpdateClienteDto> validatorUpdateAsync, ILogger<ClienteService> logger, UserManager<Usuario> userManager,
     AppDbContext dbContext,

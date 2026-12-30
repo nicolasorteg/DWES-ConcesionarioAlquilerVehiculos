@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Imagenes;
+﻿using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Imagenes;
 
-namespace APIAlquilerVehiculos.Dtos.Vehiculo;
+namespace WebAlquilerVehiculos.Dtos.Vehiculo;
 
 /// <summary>
 /// Objeto de transferencia de respuesta de vehiculo con  parametros adaptados al lo necesitado en el catalogo

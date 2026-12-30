@@ -1,15 +1,15 @@
-using APIAlquilerVehiculos.Entities.FluenApi;
-using APIAlquilerVehiculos.Entities.FluentApi;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.ratings.models;
+using WebAlquilerVehiculos.Entities.FluenApi;
+using WebAlquilerVehiculos.Entities.FluentApi;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.ratings.models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Dtos.Entities.FluentApi;
 
-namespace APIAlquilerVehiculos.Entities;
+namespace WebAlquilerVehiculos.Entities;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options)
 	: IdentityDbContext<Usuario, IdentityRole<long>, long>(options)

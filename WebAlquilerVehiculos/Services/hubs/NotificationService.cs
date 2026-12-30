@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Services.hubs;
+using WebAlquilerVehiculos.Services.hubs;
 using Microsoft.AspNetCore.SignalR;
 using Serilog;
 

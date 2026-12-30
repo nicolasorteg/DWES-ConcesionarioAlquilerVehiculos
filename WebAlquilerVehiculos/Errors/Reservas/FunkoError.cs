@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Reservas;
+namespace WebAlquilerVehiculos.Errors.Reservas;
 
 public static class LineaErrors
 {

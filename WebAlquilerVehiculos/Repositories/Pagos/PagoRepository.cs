@@ -1,8 +1,8 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Repositories.Pagos;
+namespace WebAlquilerVehiculos.Repositories.Pagos;
 
 public class PagoRepository(AppDbContext context) : IPagoRepository
 {

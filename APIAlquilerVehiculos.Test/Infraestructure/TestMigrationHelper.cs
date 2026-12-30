@@ -1,9 +1,9 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Tests.Infrastructure;
+namespace WebAlquilerVehiculos.Tests.Infrastructure;
 
 // Utilidad para tests con PostgreSQL: crea el esquema actual,
 // repara la restricción GiST de solape en Reservas y limpia datos entre pruebas.

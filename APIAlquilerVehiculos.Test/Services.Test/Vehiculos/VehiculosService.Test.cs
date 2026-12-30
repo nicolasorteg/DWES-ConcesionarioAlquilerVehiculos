@@ -2,19 +2,19 @@ using System;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Repositories.ImagenRepository;
-using APIAlquilerVehiculos.Repositories.Marcas;
-using APIAlquilerVehiculos.Repositories.Taller;
-using APIAlquilerVehiculos.Repositories.Vehiculos;
-using APIAlquilerVehiculos.Services.Vehiculo;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Repositories.ImagenRepository;
+using WebAlquilerVehiculos.Repositories.Marcas;
+using WebAlquilerVehiculos.Repositories.Taller;
+using WebAlquilerVehiculos.Repositories.Vehiculos;
+using WebAlquilerVehiculos.Services.Vehiculo;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Vehiculos;
+namespace WebAlquilerVehiculos.Test.Services.Test.Vehiculos;
 
 [TestFixture]
 public class VehiculoServiceTests

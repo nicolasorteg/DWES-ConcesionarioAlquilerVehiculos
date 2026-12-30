@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Models;
+namespace WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Representa la única oficina de la empresa

@@ -1,10 +1,13 @@
 using System.Data;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Reservas;
+using WebAlquilerVehiculos.Dtos.Reservas.Reservas;
+
+namespace WebAlquilerVehiculos.Repositories.Reservas;
 
 /// <summary>
 /// Implementación de <see cref="IReservaRepository"/> para gestionar las operaciones de acceso a datos de las reservas.

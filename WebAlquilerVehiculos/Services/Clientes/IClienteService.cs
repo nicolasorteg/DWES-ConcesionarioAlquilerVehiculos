@@ -1,12 +1,12 @@
 ﻿using System.Security.Claims;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Dtos;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Dtos;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Usuarios;
 using CSharpFunctionalExtensions;
 using Microsoft.AspNetCore.Identity;
 
-namespace APIAlquilerVehiculos.Services.Clientes;
+namespace WebAlquilerVehiculos.Services.Clientes;
 
 public interface IClienteService
 {

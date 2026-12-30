@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models;
 
 public static class ReservasMappers
 {

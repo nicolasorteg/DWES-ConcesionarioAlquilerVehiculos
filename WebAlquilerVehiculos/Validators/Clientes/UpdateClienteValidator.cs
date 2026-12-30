@@ -1,8 +1,8 @@
-﻿using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Validators.Auth.Documentos;
+﻿using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Validators.Auth.Documentos;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Clientes;
+namespace WebAlquilerVehiculos.Validators.Clientes;
 
 public class UpdateClienteValidator: AbstractValidator<UpdateClienteDto> {
 

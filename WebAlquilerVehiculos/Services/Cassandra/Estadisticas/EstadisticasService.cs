@@ -1,9 +1,8 @@
 using Cassandra;
-using APIAlquilerVehiculos.Repositories.Vehiculos;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
-namespace APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
-using APIAlquilerVehiculos.Dtos.Estadisticas;
+using WebAlquilerVehiculos.Repositories.Vehiculos;
+namespace WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
+using WebAlquilerVehiculos.Dtos.Estadisticas;
+using WebAlquilerVehiculos.Reservas;
 
 /// <summary>
 /// Servicio encargado de calcular y almacenar las estadísticas de reservas en Cassandra.

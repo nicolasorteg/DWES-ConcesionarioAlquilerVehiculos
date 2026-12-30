@@ -1,11 +1,11 @@
 using System;
-using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Validators.Vehiculo;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Validators.Vehiculo;
 using FluentValidation.TestHelper;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Validators.Test.Vehiculos;
+namespace WebAlquilerVehiculos.Test.Validators.Test.Vehiculos;
 
 [TestFixture]
 public class VehiculoValidatorTests

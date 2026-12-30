@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Errors.Common;
+﻿using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Trabajador;
+namespace WebAlquilerVehiculos.Errors.Trabajador;
 
 public static class TrabajadorErrors
 {

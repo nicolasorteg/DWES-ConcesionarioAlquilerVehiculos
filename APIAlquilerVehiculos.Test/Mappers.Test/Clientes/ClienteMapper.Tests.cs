@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Mappers;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Mappers;
+using WebAlquilerVehiculos.Models.Usuarios;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Mappers.Test.Clientes;
+namespace WebAlquilerVehiculos.Test.Mappers.Test.Clientes;
 
 [TestFixture]
 public class ClienteMapperTests

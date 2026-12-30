@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Errors.Common;
+﻿using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Usuarios;
+namespace WebAlquilerVehiculos.Errors.Usuarios;
 
 public class UsuarioErrors
 {

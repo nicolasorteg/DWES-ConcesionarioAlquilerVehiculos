@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Models.Enums;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using WebAlquilerVehiculos.Models.Enums;
 
-namespace APIAlquilerVehiculos.Dtos.Vehiculo;
+namespace WebAlquilerVehiculos.Dtos.Vehiculo;
 
 /// <summary>
 /// Objeto de tranferencia de actualizacion de vehiculos

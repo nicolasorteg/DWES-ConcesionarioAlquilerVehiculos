@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace APIAlquilerVehiculos.Errors.Common;
+namespace WebAlquilerVehiculos.Errors.Common;
 
 public record  DomainError(string Message, HttpStatusCode StatusCode);
 

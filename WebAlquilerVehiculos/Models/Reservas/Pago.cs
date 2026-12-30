@@ -1,6 +1,6 @@
-
 using System.Text.Json.Serialization;
-using APIAlquilerVehiculos.Models.Reservas;
+
+namespace WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Representa un intento de pago asociado a una reserva.

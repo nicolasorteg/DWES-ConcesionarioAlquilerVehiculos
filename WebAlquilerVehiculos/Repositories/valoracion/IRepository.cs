@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.ratings.models;
+﻿using WebAlquilerVehiculos.ratings.models;
 
-namespace APIAlquilerVehiculos.ratings.repository;
+namespace WebAlquilerVehiculos.ratings.repository;
 
 public interface IRepository <T, TKey>
 {

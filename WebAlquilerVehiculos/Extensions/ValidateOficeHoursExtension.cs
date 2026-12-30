@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using WebAlquilerVehiculos.Reservas;
 
-namespace APIAlquilerVehiculos.Extensions;
+namespace WebAlquilerVehiculos.Extensions;
 
 /// <summary>
 /// Filtro de acción que valida si la oficina está abierta antes de ejecutar la acción del controlador.

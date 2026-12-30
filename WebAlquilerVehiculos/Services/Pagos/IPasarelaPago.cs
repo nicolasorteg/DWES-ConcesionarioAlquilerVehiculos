@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Models.Pagos;
+using WebAlquilerVehiculos.Models.Pagos;
 
-namespace APIAlquilerVehiculos.Services.Pagos;
+namespace WebAlquilerVehiculos.Services.Pagos;
 
 public interface IPasarelaPago
 {

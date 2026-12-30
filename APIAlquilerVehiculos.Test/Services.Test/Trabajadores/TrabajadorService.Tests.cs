@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Trabajadores;
-using APIAlquilerVehiculos.Services.Trabajadores;
+using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Trabajadores;
+using WebAlquilerVehiculos.Services.Trabajadores;
 using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
@@ -18,7 +18,7 @@ using Moq;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Trabajadores;
+namespace WebAlquilerVehiculos.Test.Services.Test.Trabajadores;
 
 [TestFixture]
 public class TrabajadorServiceTests

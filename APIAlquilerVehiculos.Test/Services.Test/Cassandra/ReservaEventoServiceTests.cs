@@ -3,14 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Configuration.Initializers;
-using APIAlquilerVehiculos.Entities.Cassandra;
-using APIAlquilerVehiculos.Services.Cassandra;
+using WebAlquilerVehiculos.Configuration.Initializers;
+using WebAlquilerVehiculos.Entities.Cassandra;
+using WebAlquilerVehiculos.Services.Cassandra;
 using Cassandra;
 using NUnit.Framework;
 using Testcontainers.Cassandra;
 
-namespace APIAlquilerVehiculos.Test.Services.Cassandra;
+namespace WebAlquilerVehiculos.Test.Services.Cassandra;
 
 [TestFixture]
 public class ReservaEventoServiceTests

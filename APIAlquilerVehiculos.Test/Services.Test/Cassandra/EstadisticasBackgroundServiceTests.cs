@@ -2,14 +2,14 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Services.Cassandra;
-using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
+using WebAlquilerVehiculos.Services.Cassandra;
+using WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Cassandra;
+namespace WebAlquilerVehiculos.Test.Services.Test.Cassandra;
 
 [TestFixture]
 public class EstadisticasBackgroundServiceTests

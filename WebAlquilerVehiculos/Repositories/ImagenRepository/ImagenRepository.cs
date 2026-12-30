@@ -1,9 +1,9 @@
-﻿using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.storage;
+﻿using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.storage;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Repositories.ImagenRepository;
+namespace WebAlquilerVehiculos.Repositories.ImagenRepository;
 
 public class ImagenRepository(AppDbContext context, IStorageService storage) : IImagenRepository
 {

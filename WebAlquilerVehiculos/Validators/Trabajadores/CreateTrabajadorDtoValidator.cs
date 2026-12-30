@@ -1,8 +1,8 @@
-﻿using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Validators.Auth.Documentos;
+﻿using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Validators.Auth.Documentos;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Trabajadores;
+namespace WebAlquilerVehiculos.Validators.Trabajadores;
 
 public class CreateTrabajadorDtoValidator : AbstractValidator<CreateTrabajadorDto> {
     

@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Dtos.Email;
+﻿using WebAlquilerVehiculos.Dtos.Email;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 public class NotificationEmailService(
     IEmailQueue emailQueue,

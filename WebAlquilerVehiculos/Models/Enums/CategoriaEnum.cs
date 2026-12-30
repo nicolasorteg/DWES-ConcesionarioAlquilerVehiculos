@@ -1,5 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Models.Enums;
-
+﻿namespace WebAlquilerVehiculos.Models.Enums;
 /// <summary>
 /// Enumeración que representa las diferentes categorías
 /// de vehículos disponibles para alquiler.

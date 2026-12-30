@@ -1,8 +1,7 @@
-﻿using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Repositories.Taller;
+namespace WebAlquilerVehiculos.Repositories.Taller;
 
 public interface IParteRepository : ICrudRepository<Parte, long>
 {

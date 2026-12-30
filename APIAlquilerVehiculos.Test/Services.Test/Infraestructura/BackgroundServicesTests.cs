@@ -1,17 +1,17 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Services.Cassandra;
-using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
-using APIAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Services.Cassandra;
+using WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
+using WebAlquilerVehiculos.Services.Email;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Infraestructura;
+namespace WebAlquilerVehiculos.Test.Services.Test.Infraestructura;
 
 /// <summary>
 /// Tests de los servicios en segundo plano (BackgroundService) que se ejecutan cada minuto.

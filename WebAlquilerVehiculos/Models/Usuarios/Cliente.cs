@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Models.Usuarios;
+﻿namespace WebAlquilerVehiculos.Models.Usuarios;
 
 /// <summary>
 /// Representa un Cliente que quiere alquilar un vehiculo

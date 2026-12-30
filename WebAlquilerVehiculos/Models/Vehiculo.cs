@@ -1,8 +1,7 @@
-﻿using System;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Imagenes;
+﻿using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Imagenes;
 
-namespace APIAlquilerVehiculos.Models;
+namespace WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Representa un vehículo en el sistema de alquiler de vehículos.
@@ -29,7 +28,7 @@ public class Vehiculo
     /// <summary>
     /// Establece el identificador del modelo del vehículo.
     /// </summary>
-    public string Modelo { get; set; }
+    public string? Modelo { get; set; }
 
     /// <summary>
     /// Establece el código Acriss del vehículo.

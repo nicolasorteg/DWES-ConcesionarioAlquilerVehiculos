@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
-namespace APIAlquilerVehiculos.Dtos.Usuarios;
+namespace WebAlquilerVehiculos.Dtos.Usuarios;
 
 public record UsuarioContraseñaDto
 (

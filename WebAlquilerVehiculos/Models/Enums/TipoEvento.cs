@@ -1,5 +1,5 @@
 
-namespace APIAlquilerVehiculos.Models.Cassandra.Enums;
+namespace WebAlquilerVehiculos.Models.Cassandra.Enums;
 
 /// <summary>
 /// Tipos de eventos que pueden registrarse en el sistema.

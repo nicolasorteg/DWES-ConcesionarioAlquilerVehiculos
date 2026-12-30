@@ -1,16 +1,15 @@
-﻿using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Dtos.Taller;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Taller;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Taller;
-using APIAlquilerVehiculos.Services.Email;
+﻿using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Dtos.Taller;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Taller;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Taller;
+using WebAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Taller;
+namespace WebAlquilerVehiculos.Services.Taller;
 
 public class ParteService : IParteService
 {

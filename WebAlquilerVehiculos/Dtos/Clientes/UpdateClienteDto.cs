@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace APIAlquilerVehiculos.Dtos.Cientes;
+namespace WebAlquilerVehiculos.Dtos.Cientes;
 
 [SwaggerSchema(Description = "Datos para actualizar el cliente.")]
 public record UpdateClienteDto( 

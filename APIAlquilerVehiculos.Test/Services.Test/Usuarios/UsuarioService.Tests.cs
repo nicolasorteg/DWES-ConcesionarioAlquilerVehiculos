@@ -2,22 +2,22 @@
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Usuarios;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Usuarios;
+using WebAlquilerVehiculos.Dtos.Usuarios;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Usuarios;
 using FluentAssertions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
-using IdentityUserManager = Microsoft.AspNetCore.Identity.UserManager<APIAlquilerVehiculos.Models.Usuarios.Usuario>;
-using IdentityUserStore = Microsoft.AspNetCore.Identity.IUserStore<APIAlquilerVehiculos.Models.Usuarios.Usuario>;
+using IdentityUserManager = Microsoft.AspNetCore.Identity.UserManager<WebAlquilerVehiculos.Models.Usuarios.Usuario>;
+using IdentityUserStore = Microsoft.AspNetCore.Identity.IUserStore<WebAlquilerVehiculos.Models.Usuarios.Usuario>;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Usuarios;
+namespace WebAlquilerVehiculos.Test.Services.Test.Usuarios;
 
 [TestFixture]
 public class UsuarioServiceTests

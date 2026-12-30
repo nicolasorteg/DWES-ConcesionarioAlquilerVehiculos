@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Dtos.Email;
+﻿namespace WebAlquilerVehiculos.Dtos.Email;
 
 public enum TipoAvisoEmail
 {

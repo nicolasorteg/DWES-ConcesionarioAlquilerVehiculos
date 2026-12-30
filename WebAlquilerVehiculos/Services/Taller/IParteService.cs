@@ -1,8 +1,8 @@
-﻿using APIAlquilerVehiculos.Dtos.Taller;
-using APIAlquilerVehiculos.Errors.Common;
+﻿using WebAlquilerVehiculos.Dtos.Taller;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Taller;
+namespace WebAlquilerVehiculos.Services.Taller;
 
 public interface IParteService
 {

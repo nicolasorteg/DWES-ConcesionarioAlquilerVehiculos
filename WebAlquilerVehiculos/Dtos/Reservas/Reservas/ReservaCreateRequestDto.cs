@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Enums;
 
 public record ReservaCreateRequestDto(
     long ClienteId,

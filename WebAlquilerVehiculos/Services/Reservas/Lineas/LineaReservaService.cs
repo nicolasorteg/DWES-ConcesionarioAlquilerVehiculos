@@ -1,5 +1,5 @@
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Reservas;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Reservas;
 using CSharpFunctionalExtensions;
 
 /// <summary>

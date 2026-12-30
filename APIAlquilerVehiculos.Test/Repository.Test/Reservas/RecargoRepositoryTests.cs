@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;

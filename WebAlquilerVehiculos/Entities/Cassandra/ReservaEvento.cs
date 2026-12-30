@@ -1,5 +1,5 @@
 
-namespace APIAlquilerVehiculos.Entities.Cassandra;
+namespace WebAlquilerVehiculos.Entities.Cassandra;
 
 /// <summary>
 /// Representa un evento relacionado con una reserva.

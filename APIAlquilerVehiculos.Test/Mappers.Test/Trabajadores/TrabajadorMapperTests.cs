@@ -1,11 +1,11 @@
 ﻿using System;
-using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Mappers;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Mappers;
+using WebAlquilerVehiculos.Models.Usuarios;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Mappers.Test.Trabajadores;
+namespace WebAlquilerVehiculos.Test.Mappers.Test.Trabajadores;
 
 [TestFixture]
 public class TrabajadorMapperTests

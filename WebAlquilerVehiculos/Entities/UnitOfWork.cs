@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore.Storage;
 
 public class UnitOfWork(AppDbContext context) : IUnitOfWork

@@ -1,9 +1,9 @@
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Entities.FluentApi;
+namespace WebAlquilerVehiculos.Entities.FluentApi;
 
 public static class UsuarioYRelacionadosConfig
 {

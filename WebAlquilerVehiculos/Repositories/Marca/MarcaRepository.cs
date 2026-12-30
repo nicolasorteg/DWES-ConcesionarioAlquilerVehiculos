@@ -1,9 +1,9 @@
 
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Repositories.Marcas;
+namespace WebAlquilerVehiculos.Repositories.Marcas;
 
 /// <summary>
 /// Repositorio de Marcas. Accede a la base de datos desde

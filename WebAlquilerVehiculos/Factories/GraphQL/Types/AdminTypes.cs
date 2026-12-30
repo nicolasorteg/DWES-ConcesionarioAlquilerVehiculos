@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.GraphQL.Dtos;
+using WebAlquilerVehiculos.GraphQL.Dtos;
 using HotChocolate.Types;
 
-namespace APIAlquilerVehiculos.GraphQL.Types;
+namespace WebAlquilerVehiculos.GraphQL.Types;
 
 /// <summary>
 /// ObjectTypes del esquema GraphQL de administración.

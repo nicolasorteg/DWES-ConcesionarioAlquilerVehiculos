@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.GraphQL.Dtos;
+namespace WebAlquilerVehiculos.GraphQL.Dtos;
 
 /// <summary>
 /// Vista de vehículo para el panel de administración GraphQL.

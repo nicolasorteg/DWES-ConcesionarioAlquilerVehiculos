@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Models.Imagenes;
+﻿namespace WebAlquilerVehiculos.Models.Imagenes;
 
 public class Album
 {

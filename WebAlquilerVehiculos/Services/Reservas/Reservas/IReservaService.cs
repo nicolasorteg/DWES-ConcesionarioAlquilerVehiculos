@@ -1,7 +1,6 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Reservas;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Dtos.Reservas.Reservas;
+using WebAlquilerVehiculos.Errors.Common;
 
 /// <summary>
 /// Define las operaciones disponibles para la gestión de reservas.

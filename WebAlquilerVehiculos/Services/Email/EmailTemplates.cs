@@ -1,8 +1,8 @@
 ﻿using System.Net;
 using System.Text;
-using APIAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Dtos.Email;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 /// <summary>
 /// Plantillas HTML comunes para los correos de Alquiler de Vehículos.

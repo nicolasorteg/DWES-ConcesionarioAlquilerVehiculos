@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Pagos;
+namespace WebAlquilerVehiculos.Validators.Pagos;
 
 public class CrearPagoRequestValidator : AbstractValidator<ProcesarPagoRequestDto>
 {

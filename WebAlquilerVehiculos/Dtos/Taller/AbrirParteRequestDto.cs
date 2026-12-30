@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Dtos.Taller;
+﻿namespace WebAlquilerVehiculos.Dtos.Taller;
 
 public record AbrirParteRequestDto(
     string VehiculoId,

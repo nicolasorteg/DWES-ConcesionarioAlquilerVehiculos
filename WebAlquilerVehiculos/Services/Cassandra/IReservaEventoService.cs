@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Entities.Cassandra;
+using WebAlquilerVehiculos.Entities.Cassandra;
 
-namespace APIAlquilerVehiculos.Services.Cassandra;
+namespace WebAlquilerVehiculos.Services.Cassandra;
 
 /// <summary>
 /// Define las operaciones para gestionar los eventos de reservas

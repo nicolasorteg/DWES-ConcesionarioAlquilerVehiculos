@@ -1,11 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 using Serilog;
 
-namespace APIAlquilerVehiculos.Services.hubs;
+namespace WebAlquilerVehiculos.Services.hubs;
 
 [Authorize]
 public class CocheHubs : Hub

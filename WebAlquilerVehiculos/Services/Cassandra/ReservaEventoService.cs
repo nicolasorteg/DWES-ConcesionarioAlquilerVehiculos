@@ -1,8 +1,8 @@
 
-using APIAlquilerVehiculos.Entities.Cassandra;
+using WebAlquilerVehiculos.Entities.Cassandra;
 using Cassandra;
 
-namespace APIAlquilerVehiculos.Services.Cassandra;
+namespace WebAlquilerVehiculos.Services.Cassandra;
 
 /// <summary>
 /// Servicio encargado de almacenar en Cassandra

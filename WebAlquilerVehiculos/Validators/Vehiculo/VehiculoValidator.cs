@@ -1,10 +1,10 @@
-﻿using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Enums;
+﻿using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Enums;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Vehiculo;
+namespace WebAlquilerVehiculos.Validators.Vehiculo;
 
 public class VehiculoValidator : AbstractValidator<VehiculoCreateDto>
 {

@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Errors.Common;
+﻿using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Email;
+namespace WebAlquilerVehiculos.Errors.Email;
 
 public static class AuthErrors
 {

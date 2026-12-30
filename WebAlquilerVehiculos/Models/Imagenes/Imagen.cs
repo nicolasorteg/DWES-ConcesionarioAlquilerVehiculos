@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace APIAlquilerVehiculos.Models.Imagenes;
+namespace WebAlquilerVehiculos.Models.Imagenes;
 
 /// <summary>
 /// Representa un conjunto de imágenes asociadas a un recurso con sus URLs correspondientes.

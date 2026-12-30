@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.storage;
+namespace WebAlquilerVehiculos.storage;
 
 /// <summary>
 /// Interfaz para operaciones de almacenamiento de archivos.

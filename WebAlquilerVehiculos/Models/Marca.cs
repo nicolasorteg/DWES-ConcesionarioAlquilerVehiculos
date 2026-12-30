@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Models;
+﻿namespace WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Representa una marca de vehículos.

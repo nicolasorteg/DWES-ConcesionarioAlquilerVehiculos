@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Models.Imagenes;
+﻿using WebAlquilerVehiculos.Models.Imagenes;
 
-namespace APIAlquilerVehiculos.Repositories.ImagenRepository;
+namespace WebAlquilerVehiculos.Repositories.ImagenRepository;
 
 /// <summary>
 /// Interfaz para operaciones de repositorio relacionadas con imágenes y álbumes.

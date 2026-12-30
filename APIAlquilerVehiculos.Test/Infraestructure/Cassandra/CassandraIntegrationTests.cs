@@ -2,12 +2,12 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Configuration.Initializers;
+using WebAlquilerVehiculos.Configuration.Initializers;
 using Cassandra;
 using NUnit.Framework;
 using Testcontainers.Cassandra;
 
-namespace APIAlquilerVehiculos.Test.Infrastructure.Cassandra;
+namespace WebAlquilerVehiculos.Test.Infrastructure.Cassandra;
 
 [TestFixture]
 public class CassandraIntegrationTests

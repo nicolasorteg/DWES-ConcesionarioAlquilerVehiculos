@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Enums;
 
 [TestFixture]
 public class EstadoVehiculoExtensionsTests

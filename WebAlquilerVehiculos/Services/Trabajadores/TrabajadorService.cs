@@ -1,16 +1,16 @@
-using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Trabajador;
-using APIAlquilerVehiculos.Mappers;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Trabajadores;
+using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Trabajador;
+using WebAlquilerVehiculos.Mappers;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Trabajadores;
 using CSharpFunctionalExtensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Services.Trabajadores;
+namespace WebAlquilerVehiculos.Services.Trabajadores;
 
 public class TrabajadorService(
     ITrabajadorRepository trabajadorRepository,

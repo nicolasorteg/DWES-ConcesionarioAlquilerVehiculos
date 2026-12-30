@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Dtos.Auth;
+﻿namespace WebAlquilerVehiculos.Dtos.Auth;
 
 /// <summary>
 /// Dto de salida. Respuesta al login de un usuario

@@ -3,14 +3,14 @@ using System.Data;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Auth;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Auth;
-using APIAlquilerVehiculos.Services.Email;
-using APIAlquilerVehiculos.Tests.Infrastructure;
+using WebAlquilerVehiculos.Dtos.Auth;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Auth;
+using WebAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Tests.Infrastructure;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Http;
@@ -24,7 +24,7 @@ using Moq;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Services.Test;
+namespace WebAlquilerVehiculos.Test.Services.Test;
 
 [TestFixture]
 public class IntegrationAuthServiceTransactionTest

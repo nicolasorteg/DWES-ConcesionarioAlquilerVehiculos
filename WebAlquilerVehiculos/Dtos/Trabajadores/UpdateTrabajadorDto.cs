@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Dtos.Trabajadores;
+namespace WebAlquilerVehiculos.Dtos.Trabajadores;
 
 /// <summary>
 /// Dto de entrada para modificar un trabajador

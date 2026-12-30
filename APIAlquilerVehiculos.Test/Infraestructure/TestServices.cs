@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Infrastructure;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace APIAlquilerVehiculos.Test.Infraestructure;
+namespace WebAlquilerVehiculos.Test.Infraestructure;
 
 public static class 
     TestServices

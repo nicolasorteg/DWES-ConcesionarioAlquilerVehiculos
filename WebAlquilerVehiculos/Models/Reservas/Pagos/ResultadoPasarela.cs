@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.Models.Pagos;
+namespace WebAlquilerVehiculos.Models.Pagos;
 
 public class ResultadoPasarela
 {

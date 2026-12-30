@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Dtos.Auth;
+﻿using WebAlquilerVehiculos.Dtos.Auth;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Auth;
+namespace WebAlquilerVehiculos.Validators.Auth;
 
 public class UsuarioContrasenaDtoValidator : AbstractValidator<UsuarioContrasenaDto> {
 

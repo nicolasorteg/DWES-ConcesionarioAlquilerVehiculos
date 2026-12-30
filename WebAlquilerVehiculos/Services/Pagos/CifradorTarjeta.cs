@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace APIAlquilerVehiculos.Services.Pagos;
+namespace WebAlquilerVehiculos.Services.Pagos;
 
 public class CifradorTarjeta(IConfiguration configuration) : ICifradorTarjeta
 {

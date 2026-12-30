@@ -1,15 +1,15 @@
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.GraphQL;
-using APIAlquilerVehiculos.GraphQL.Types;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Admin;
-using APIAlquilerVehiculos.Tests.Infrastructure;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.GraphQL;
+using WebAlquilerVehiculos.GraphQL.Types;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Admin;
+using WebAlquilerVehiculos.Tests.Infrastructure;
 using FluentAssertions;
 using HotChocolate;
 using HotChocolate.Execution;
@@ -18,7 +18,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.GraphQL.Test;
+namespace WebAlquilerVehiculos.Test.GraphQL.Test;
 
 /// <summary>
 /// Tests de integración del esquema GraphQL de administración (RF-41).

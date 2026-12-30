@@ -1,8 +1,8 @@
-﻿using APIAlquilerVehiculos.Dtos.Auth;
-using APIAlquilerVehiculos.Validators.Auth.Documentos;
+﻿using WebAlquilerVehiculos.Dtos.Auth;
+using WebAlquilerVehiculos.Validators.Auth.Documentos;
 using FluentValidation;
 
-namespace APIAlquilerVehiculos.Validators.Auth;
+namespace WebAlquilerVehiculos.Validators.Auth;
 
 public class SignupDtoValidator : AbstractValidator<SignupDto> {
 
