@@ -71,6 +71,7 @@ public class ClienteRepository(AppDbContext db) : IClienteRepository
         return cliente;
     }
 
+    /// <inheritdoc/>
     public async Task<Cliente> CreateAsync(Cliente cliente, CancellationToken ct = default) {
         db.Clientes.Add(cliente);
         await db.SaveChangesAsync(ct);

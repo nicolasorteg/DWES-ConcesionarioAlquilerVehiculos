@@ -1,10 +1,7 @@
 ﻿using System.Security.Claims;
 using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Dtos;
 using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
 using CSharpFunctionalExtensions;
-using Microsoft.AspNetCore.Identity;
 
 namespace APIAlquilerVehiculos.Services.Clientes;
 
