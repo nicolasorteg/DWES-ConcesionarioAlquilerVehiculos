@@ -2,16 +2,16 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Pagos;
-using APIAlquilerVehiculos.Models.Pagos;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Repositories.Pagos;
-using APIAlquilerVehiculos.Services.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Errors.Pagos;
+using WebAlquilerVehiculos.Models.Pagos;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Repositories.Pagos;
+using WebAlquilerVehiculos.Services.Pagos;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Tests.Services.Pagos;
+namespace WebAlquilerVehiculos.Tests.Services.Pagos;
 
 [TestFixture]
 public class PagoServiceTests

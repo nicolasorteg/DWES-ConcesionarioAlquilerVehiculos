@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace APIAlquilerVehiculos.Dtos.Auth;
+namespace WebAlquilerVehiculos.Dtos.Auth;
 
 public record UsuarioResponseDto (
     long Id,

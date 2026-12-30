@@ -1,13 +1,13 @@
 using System;
-using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Mappers.Vehiculos;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Mappers.Vehiculos;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Imagenes;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Mappers.Test.Vehiculos;
+namespace WebAlquilerVehiculos.Test.Mappers.Test.Vehiculos;
 
 [TestFixture]
 public class VehiculoMapperTests

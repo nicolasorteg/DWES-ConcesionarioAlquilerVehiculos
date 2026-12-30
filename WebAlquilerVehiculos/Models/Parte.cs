@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Models;
+namespace WebAlquilerVehiculos.Models;
 
 public class Parte
 {

@@ -1,12 +1,12 @@
 using System.Net;
-using APIAlquilerVehiculos.DTOs.Marcas;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Repositories.Marcas;
+using WebAlquilerVehiculos.DTOs.Marcas;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Repositories.Marcas;
 using CSharpFunctionalExtensions;
-using APIAlquilerVehiculos.Extensions;
+using WebAlquilerVehiculos.Extensions;
 
-namespace APIAlquilerVehiculos.Services.Marcas;
+namespace WebAlquilerVehiculos.Services.Marcas;
 
 /// <summary>
 /// Servicio de Marcas. Se encarga de gestionar la lógica de negocio

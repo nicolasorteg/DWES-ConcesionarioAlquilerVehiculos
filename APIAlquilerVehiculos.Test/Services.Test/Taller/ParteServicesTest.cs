@@ -2,21 +2,21 @@ using System;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Dtos.Taller;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Taller;
-using APIAlquilerVehiculos.Services.Email;
-using APIAlquilerVehiculos.Services.Taller;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Dtos.Taller;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Taller;
+using WebAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Services.Taller;
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Taller;
+namespace WebAlquilerVehiculos.Test.Services.Test.Taller;
 
 [TestFixture]
 public class ParteServiceTests

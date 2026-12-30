@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Reservas;
+namespace WebAlquilerVehiculos.Test.Services.Test.Reservas;
 
 [TestFixture]
 public class RecargoServiceTests

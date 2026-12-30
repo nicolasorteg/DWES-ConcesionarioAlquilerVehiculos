@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Services.Email;
+﻿namespace WebAlquilerVehiculos.Services.Email;
 
 public record EmailQueueMessage(
     string ToEmail,

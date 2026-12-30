@@ -1,9 +1,9 @@
-﻿using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
+﻿using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 
-
-namespace APIAlquilerVehiculos.Mappers.Vehiculos;
+namespace WebAlquilerVehiculos.Mappers.Vehiculos;
 
 /// <summary>
 /// Contiene los metodos de conversion entre entidades de vehiculos y sus DTO.

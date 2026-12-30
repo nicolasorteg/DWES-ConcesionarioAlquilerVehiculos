@@ -1,5 +1,6 @@
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models;
 
+namespace APIAlquilerVehiculos.Extensions;
 public static class EstadoReservaExtensions
 {
     public static bool PuedeTransicionarA(

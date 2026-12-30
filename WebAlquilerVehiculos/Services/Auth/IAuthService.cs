@@ -1,10 +1,10 @@
 ﻿using System.Security.Claims;
-using APIAlquilerVehiculos.Dtos.Auth;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Dtos.Auth;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 using Microsoft.AspNetCore.Mvc;
 
-namespace APIAlquilerVehiculos.Services;
+namespace WebAlquilerVehiculos.Services;
 
 public interface IAuthService
 {

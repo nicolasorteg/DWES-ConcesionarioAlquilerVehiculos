@@ -1,4 +1,5 @@
 using FluentValidation;
+using WebAlquilerVehiculos.Dtos.Reservas.Reservas;
 
 public class CreateReservaRequestDtoValidator
     : AbstractValidator<ReservaCreateRequestDto>

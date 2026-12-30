@@ -1,8 +1,9 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
-using APIAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Extensions;
+namespace WebAlquilerVehiculos.Extensions;
 
 public static class OficinaExtensions
 {

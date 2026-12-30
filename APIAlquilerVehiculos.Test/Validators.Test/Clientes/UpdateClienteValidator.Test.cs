@@ -1,11 +1,11 @@
 ﻿using System;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Validators.Clientes;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Validators.Clientes;
 using FluentAssertions;
 using FluentValidation.TestHelper;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Validators.Test.Clientes;
+namespace WebAlquilerVehiculos.Test.Validators.Test.Clientes;
 
 [TestFixture]
 public class UpdateClienteValidatorTest

@@ -1,13 +1,13 @@
-﻿using APIAlquilerVehiculos.Dtos.Usuarios;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Usuarios;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Dtos.Usuarios;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Usuarios;
+using WebAlquilerVehiculos.Models.Usuarios;
 using CSharpFunctionalExtensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Services.Usuarios;
+namespace WebAlquilerVehiculos.Services.Usuarios;
 
 public class UsuarioService(ILogger<UsuarioService> logger, UserManager<Usuario> userManager,
     AppDbContext dbContext,

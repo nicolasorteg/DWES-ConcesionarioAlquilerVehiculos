@@ -1,9 +1,9 @@
-using APIAlquilerVehiculos.DTOs.Marcas;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Extensions;
+using WebAlquilerVehiculos.DTOs.Marcas;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Extensions;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Marcas;
+namespace WebAlquilerVehiculos.Services.Marcas;
 
 public interface IMarcaService
 {

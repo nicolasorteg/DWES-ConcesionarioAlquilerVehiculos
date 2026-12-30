@@ -1,4 +1,6 @@
-﻿namespace APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
+
+namespace WebAlquilerVehiculos.Models.Usuarios;
 
 /// <summary>
 /// Representa un Trabajador de la empresa

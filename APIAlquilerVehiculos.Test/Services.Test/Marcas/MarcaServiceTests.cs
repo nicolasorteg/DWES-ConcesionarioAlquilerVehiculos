@@ -2,14 +2,14 @@ using System.Linq;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.DTOs.Marcas;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Repositories.Marcas;
-using APIAlquilerVehiculos.Services.Marcas;
+using WebAlquilerVehiculos.DTOs.Marcas;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Repositories.Marcas;
+using WebAlquilerVehiculos.Services.Marcas;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Marcas;
+namespace WebAlquilerVehiculos.Test.Services.Test.Marcas;
 
 /// <summary>
 /// Tests unitarios de <see cref="MarcaService"/>.

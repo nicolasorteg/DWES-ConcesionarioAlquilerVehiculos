@@ -1,7 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace APIAlquilerVehiculos.DTOs.Pagos;
+namespace WebAlquilerVehiculos.DTOs.Pagos;
 
 
 public class ProcesarPagoRequestDto

@@ -5,13 +5,13 @@ using System.Net;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Services.hubs;
+using WebAlquilerVehiculos.Services.hubs;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
 using NUnit.Framework;
 using StackExchange.Redis;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Infraestructura;
+namespace WebAlquilerVehiculos.Test.Services.Test.Infraestructura;
 
 /// <summary>
 /// Tests de <see cref="NotificationService"/>: envía notificaciones a grupos de SignalR.

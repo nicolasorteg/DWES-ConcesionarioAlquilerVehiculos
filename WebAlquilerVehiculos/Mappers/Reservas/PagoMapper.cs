@@ -1,4 +1,5 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Models;
 
 public static class PagoMapper
 {

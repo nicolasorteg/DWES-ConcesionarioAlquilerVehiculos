@@ -5,15 +5,15 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Auth;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Email;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Auth;
-using APIAlquilerVehiculos.Services.Email;
-using APIAlquilerVehiculos.Tests.Infrastructure;
+using WebAlquilerVehiculos.Dtos.Auth;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Email;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Auth;
+using WebAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Tests.Infrastructure;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Authentication;
@@ -28,7 +28,7 @@ using Npgsql;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Auth;
+namespace WebAlquilerVehiculos.Test.Services.Test.Auth;
 
 [TestFixture]
 public class AuthServiceTest
@@ -327,8 +327,8 @@ public class AuthServiceTest
 
     
     private const string JwtClaveTest = "ClaveSuperSecretaDePruebasParaJwtHmacSha256_1234!";
-    private const string JwtIssuerTest = "APIAlquilerVehiculos.Issuer";
-    private const string JwtAudienceTest = "APIAlquilerVehiculos.Audience";
+    private const string JwtIssuerTest = "WebAlquilerVehiculos.Issuer";
+    private const string JwtAudienceTest = "WebAlquilerVehiculos.Audience";
 
     private void ConfigurarJwtMock(string? clave = null, string? issuer = null, string? audience = null)
     {

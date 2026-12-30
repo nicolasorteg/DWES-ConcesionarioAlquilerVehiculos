@@ -1,6 +1,6 @@
 ﻿using System.Threading.Channels;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 public interface IEmailQueue
 {

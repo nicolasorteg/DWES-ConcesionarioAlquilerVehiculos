@@ -1,9 +1,8 @@
-﻿using System.Security.Claims;
-using APIAlquilerVehiculos.Dtos.Usuarios;
-using APIAlquilerVehiculos.Errors.Common;
+﻿using WebAlquilerVehiculos.Dtos.Usuarios;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Services.Usuarios;
+namespace WebAlquilerVehiculos.Services.Usuarios;
 
 public interface IUsuarioService
 {

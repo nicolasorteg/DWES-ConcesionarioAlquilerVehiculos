@@ -1,7 +1,7 @@
 ﻿using System.Net;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Email;
+namespace WebAlquilerVehiculos.Errors.Email;
 
 public sealed record EmailErrors(string Message, HttpStatusCode StatusCode) : DomainError(Message, StatusCode)
 {

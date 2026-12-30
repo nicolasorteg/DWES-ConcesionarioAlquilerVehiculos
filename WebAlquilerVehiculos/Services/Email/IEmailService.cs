@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 public interface IEmailService
 {

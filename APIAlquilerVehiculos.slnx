@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="APIAlquilerVehiculos.Test/APIAlquilerVehiculos.Test.csproj" />
-  <Project Path="APIAlquilerVehiculos/APIAlquilerVehiculos.csproj" />
+  <Project Path="WebAlquilerVehiculos.Test/WebAlquilerVehiculos.Test.csproj" />
   <Project Path="WebAlquilerVehiculos/WebAlquilerVehiculos.csproj" />
 </Solution>

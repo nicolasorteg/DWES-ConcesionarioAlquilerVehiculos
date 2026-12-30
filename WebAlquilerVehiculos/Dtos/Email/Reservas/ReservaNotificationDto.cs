@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Dtos.Email;
 
 /// <summary>
 /// Notificación estandar para confirmar una reserva

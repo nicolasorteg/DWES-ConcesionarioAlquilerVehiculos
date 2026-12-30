@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace APIAlquilerVehiculos.Configuration;
+namespace WebAlquilerVehiculos.Configuration;
 
 public class EmailSettings
 {

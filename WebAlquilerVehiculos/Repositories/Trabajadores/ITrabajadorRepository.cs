@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Repositories.Trabajadores;
+namespace WebAlquilerVehiculos.Repositories.Trabajadores;
 
 public interface ITrabajadorRepository : ICrudRepository<Trabajador, long> {
     

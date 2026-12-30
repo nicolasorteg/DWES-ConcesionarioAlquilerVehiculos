@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using APIAlquilerVehiculos.Models.Reservas;
+
+namespace APIAlquilerVehiculos.Dtos.Reservas.Reservas;
 
 /// <summary>
 /// Permite actualizar el estado de una reserva

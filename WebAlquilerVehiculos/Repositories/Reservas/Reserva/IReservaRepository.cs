@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Dtos.Reservas.Reservas;
+using WebAlquilerVehiculos.Models;
 
-
+namespace WebAlquilerVehiculos.Reservas;
 /// <summary>
 /// Define las operaciones de acceso a datos para la entidad Reserva.
 /// </summary>

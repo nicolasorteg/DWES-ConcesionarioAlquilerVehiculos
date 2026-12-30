@@ -2,18 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Repositories.Pagos;
-using APIAlquilerVehiculos.Services.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Repositories.Pagos;
+using WebAlquilerVehiculos.Services.Pagos;
 using CSharpFunctionalExtensions;
 using Microsoft.Extensions.Configuration;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Pagos;
+namespace WebAlquilerVehiculos.Test.Services.Test.Pagos;
 
 /// <summary>
 /// Tests de <see cref="PagoCoordinador"/>: procesa el pago y, si es el pago inicial completado,

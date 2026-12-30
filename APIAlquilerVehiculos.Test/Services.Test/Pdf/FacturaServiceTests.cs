@@ -1,11 +1,11 @@
 using System;
 using System.Text;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Reservas;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Pdf;
+namespace WebAlquilerVehiculos.Test.Services.Test.Pdf;
 
 /// <summary>
 /// Tests de <see cref="FacturaService"/> y, de paso, de <see cref="FacturaPdfDocument"/>:

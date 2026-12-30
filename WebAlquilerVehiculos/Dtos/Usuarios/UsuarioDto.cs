@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace APIAlquilerVehiculos.Dtos.Usuarios;
+namespace WebAlquilerVehiculos.Dtos.Usuarios;
 
 public record UsuarioDto
 (

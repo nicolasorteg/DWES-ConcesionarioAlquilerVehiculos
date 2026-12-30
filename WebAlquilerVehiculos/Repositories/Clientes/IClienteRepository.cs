@@ -1,7 +1,6 @@
-﻿using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Repositories.Clientes;
+namespace WebAlquilerVehiculos.Repositories.Clientes;
 
 public interface IClienteRepository
 {

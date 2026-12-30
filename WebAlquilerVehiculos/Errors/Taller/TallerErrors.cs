@@ -1,7 +1,7 @@
 ﻿using System.Net;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Taller;
+namespace WebAlquilerVehiculos.Errors.Taller;
 
 public static class TallerErrors
 {

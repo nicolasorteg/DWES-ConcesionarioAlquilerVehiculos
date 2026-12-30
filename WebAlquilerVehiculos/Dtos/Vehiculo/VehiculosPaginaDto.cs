@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.Dtos.Vehiculo;
+namespace WebAlquilerVehiculos.Dtos.Vehiculo;
 
 /// <summary>
 /// Página del listado de vehículos. Es lo que se devuelve y lo que se guarda en la caché.

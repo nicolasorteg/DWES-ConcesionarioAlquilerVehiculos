@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Extensions;
+namespace WebAlquilerVehiculos.Extensions;
 
 public static class ClienteExtensions
 {

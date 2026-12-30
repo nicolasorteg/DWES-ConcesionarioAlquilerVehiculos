@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Entities;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>

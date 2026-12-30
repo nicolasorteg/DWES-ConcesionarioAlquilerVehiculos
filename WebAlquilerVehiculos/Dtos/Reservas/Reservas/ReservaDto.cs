@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 
 public record ReservaDto(
     long Id,

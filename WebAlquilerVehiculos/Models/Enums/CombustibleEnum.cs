@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Models.Enums;
+﻿namespace WebAlquilerVehiculos.Models.Enums;
 
 /// <summary>
 /// Tipo de combustible usado

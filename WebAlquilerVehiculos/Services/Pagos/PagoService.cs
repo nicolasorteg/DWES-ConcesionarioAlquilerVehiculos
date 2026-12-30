@@ -1,13 +1,12 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Pagos;
-using APIAlquilerVehiculos.Models.Pagos;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Repositories.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Pagos;
+using WebAlquilerVehiculos.Repositories.Pagos;
 using CSharpFunctionalExtensions;
 using Serilog;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Services.Pagos;
+namespace WebAlquilerVehiculos.Services.Pagos;
 
 public class PagoService(
     IPagoRepository _repository,

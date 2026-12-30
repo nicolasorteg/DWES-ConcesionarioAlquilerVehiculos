@@ -1,8 +1,8 @@
 ﻿using System.Net;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Enums;
 
-namespace APIAlquilerVehiculos.Errors.Vehiculo;
+namespace WebAlquilerVehiculos.Errors.Vehiculo;
 
 /// <summary>
 /// Errores de dominio especificos para Vehiculos

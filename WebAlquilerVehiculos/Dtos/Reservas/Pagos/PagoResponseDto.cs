@@ -1,4 +1,6 @@
-namespace APIAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Models;
+
+namespace WebAlquilerVehiculos.DTOs.Pagos;
 
 public class PagoResponseDto
 {

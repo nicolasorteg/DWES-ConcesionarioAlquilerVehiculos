@@ -1,10 +1,10 @@
 using System;
 using NUnit.Framework;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Pagos;
-using APIAlquilerVehiculos.Mappers;
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Pagos;
+using WebAlquilerVehiculos.Mappers;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Models.Enums;
 
 [TestFixture]
 public class ReservasMappersTests

@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.GraphQL.Dtos;
+using WebAlquilerVehiculos.GraphQL.Dtos;
 
-namespace APIAlquilerVehiculos.Services.Admin;
+namespace WebAlquilerVehiculos.Services.Admin;
 
 /// <summary>
 /// Consultas GraphQL de administración (RF-41). Solo lectura.

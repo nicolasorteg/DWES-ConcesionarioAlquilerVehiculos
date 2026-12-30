@@ -1,8 +1,8 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Services.Pagos;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Services.Pagos;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Models;
 
 public class PagoCoordinador(
     IPagoService _pagoService,

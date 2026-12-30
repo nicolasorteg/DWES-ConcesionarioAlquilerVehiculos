@@ -1,6 +1,6 @@
-﻿using APIAlquilerVehiculos.Models;
+﻿using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Dtos.Taller;
+namespace WebAlquilerVehiculos.Dtos.Taller;
 
 public record ParteResponseDto(
     long Id,

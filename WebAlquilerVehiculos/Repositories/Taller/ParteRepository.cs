@@ -1,10 +1,9 @@
-﻿using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Repositories.Taller;
+namespace WebAlquilerVehiculos.Repositories.Taller;
 
 public class ParteRepository(AppDbContext context) : IParteRepository
 {

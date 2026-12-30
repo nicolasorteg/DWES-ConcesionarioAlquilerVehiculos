@@ -1,4 +1,4 @@
-namespace APIAlquilerVehiculos.Configuration;
+namespace WebAlquilerVehiculos.Configuration;
 
 public class RedisConfig
 {

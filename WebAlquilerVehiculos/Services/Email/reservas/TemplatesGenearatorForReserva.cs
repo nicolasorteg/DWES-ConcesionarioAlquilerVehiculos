@@ -1,5 +1,5 @@
 using System.Text;
-using APIAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Services.Email;
 
 public static class TemplatesGeneratorForReserva
 {

@@ -1,10 +1,10 @@
-﻿using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Services.Commons;
+﻿using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Services.Commons;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Vehiculo;
+namespace WebAlquilerVehiculos.Services.Vehiculo;
 
 /// <summary>
 /// Contrato de acciones crud de servicio de vehiculos

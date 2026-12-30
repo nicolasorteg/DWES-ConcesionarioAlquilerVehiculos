@@ -1,9 +1,8 @@
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.ratings.models;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.ratings.models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
+using WebAlquilerVehiculos.Models;
+namespace WebAlquilerVehiculos.Dtos.Entities.FluentApi;
 /// <summary>
 /// Configura las entidades relacionadas con reservas, líneas de reserva, extras, pólizas, recargos y pagos.
 /// </summary>

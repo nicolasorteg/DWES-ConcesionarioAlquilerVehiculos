@@ -1,5 +1,5 @@
 
-namespace APIAlquilerVehiculos.Dtos.Estadisticas;
+namespace WebAlquilerVehiculos.Dtos.Estadisticas;
 
 /// <summary>
 /// Representa las estadísticas de reservas realizadas por cada modelo de vehículo.

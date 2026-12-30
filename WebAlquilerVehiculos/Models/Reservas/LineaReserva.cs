@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Caracteristicas de una linea dentro de las reservas

@@ -1,8 +1,9 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.DTOs.Pagos;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Services.Pagos;
+namespace WebAlquilerVehiculos.Services.Pagos;
 
 public interface IPagoService
 {

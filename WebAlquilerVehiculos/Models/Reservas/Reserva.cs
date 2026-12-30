@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Models.Reservas;
+namespace WebAlquilerVehiculos.Models;
 
 /// <summary>
 /// Cabecera reserva, relación en base 

@@ -1,7 +1,7 @@
 
 using Cassandra;
 
-namespace APIAlquilerVehiculos.Configuration.Initializers;
+namespace WebAlquilerVehiculos.Configuration.Initializers;
 
 /// <summary>
 /// Se encarga de crear las tablas necesarias en Cassandra

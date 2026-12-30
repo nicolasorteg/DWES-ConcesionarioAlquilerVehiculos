@@ -3,13 +3,13 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.hubs;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.hubs;
 using Microsoft.AspNetCore.SignalR;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Hubs;
+namespace WebAlquilerVehiculos.Test.Services.Test.Hubs;
 
 [TestFixture]
 public class CocheHubsTests

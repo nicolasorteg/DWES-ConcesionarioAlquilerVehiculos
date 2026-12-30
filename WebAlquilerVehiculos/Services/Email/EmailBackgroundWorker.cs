@@ -1,6 +1,6 @@
 ﻿using Serilog;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 public class EmailBackgroundWorker(
     IEmailQueue emailQueue,

@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Taller;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Taller;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Repository.Test.Taller;
+namespace WebAlquilerVehiculos.Test.Repository.Test.Taller;
 
 [SetUpFixture]
 public class TallerPostgresFixture

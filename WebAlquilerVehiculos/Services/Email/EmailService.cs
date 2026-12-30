@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Configuration;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Email;
+using WebAlquilerVehiculos.Configuration;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Email;
 using CSharpFunctionalExtensions;
 using MailKit;
 using MailKit.Net.Smtp;
@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 using MimeKit;
 using MimeKit.Text;
 
-namespace APIAlquilerVehiculos.Services.Email;
+namespace WebAlquilerVehiculos.Services.Email;
 
 public class EmailService : IEmailService
 {

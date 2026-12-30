@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Dtos.Estadisticas;
+using WebAlquilerVehiculos.Dtos.Estadisticas;
 
-namespace APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
+namespace WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
 
 /// <summary>
 /// Define las operaciones para calcular y consultar las estadísticas de gestión.

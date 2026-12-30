@@ -1,9 +1,7 @@
-﻿using System.Text.Json.Serialization;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.ratings.models;
+namespace WebAlquilerVehiculos.ratings.models;
 
 public class Valoracion
 {

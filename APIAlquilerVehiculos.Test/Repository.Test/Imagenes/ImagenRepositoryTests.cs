@@ -1,18 +1,18 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.Repositories.ImagenRepository;
-using APIAlquilerVehiculos.storage;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Repositories.ImagenRepository;
+using WebAlquilerVehiculos.storage;
 using CSharpFunctionalExtensions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Repository.Test.Imagenes;
+namespace WebAlquilerVehiculos.Test.Repository.Test.Imagenes;
 
 /// <summary>
 /// Tests de integración de <see cref="ImagenRepository"/>.

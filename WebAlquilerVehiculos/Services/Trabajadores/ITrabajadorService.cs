@@ -1,9 +1,9 @@
-﻿using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models.Usuarios;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Trabajadores;
+namespace WebAlquilerVehiculos.Services.Trabajadores;
 
 /// <summary>
 /// 

@@ -1,28 +1,27 @@
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Entities.Cassandra;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Errors.Reservas;
-using APIAlquilerVehiculos.Extensions;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Clientes;
-using APIAlquilerVehiculos.Repositories.Vehiculos;
-using APIAlquilerVehiculos.Services.Cassandra;
-using APIAlquilerVehiculos.Services.Email;
-using APIAlquilerVehiculos.Services.Pagos;
-using APIAlquilerVehiculos.Services.Usuarios;
+using WebAlquilerVehiculos.Errors;
 using CSharpFunctionalExtensions;
-using System.Net;
-using APIAlquilerVehiculos.storage;
-using APIAlquilerVehiculos.Errors;
-using APIAlquilerVehiculos.Errors.Vehiculo;
-using APIAlquilerVehiculos.Models;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Net.Mail;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Reservas;
+using WebAlquilerVehiculos.Errors.Vehiculo;
+using WebAlquilerVehiculos.Extensions;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Clientes;
+using WebAlquilerVehiculos.Repositories.Vehiculos;
+using WebAlquilerVehiculos.Reservas;
+using WebAlquilerVehiculos.Services.Cassandra;
+using WebAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Services.Pagos;
+using WebAlquilerVehiculos.Services.Usuarios;
+using WebAlquilerVehiculos.storage;
+using WebAlquilerVehiculos.DTOs.Pagos; 
+using APIAlquilerVehiculos.Extensions;
+using WebAlquilerVehiculos.Entities.Cassandra;
+using WebAlquilerVehiculos.Dtos.Reservas.Reservas;
+using WebAlquilerVehiculos.Dtos.Email;
 
-namespace APIAlquilerVehiculos.Services.Reservas;
+namespace WebAlquilerVehiculos.Services.Reservas;
 
 /// <summary>
 /// Implementación de <see cref="IReservaService"/> para gestionar las reservas.
@@ -311,7 +310,7 @@ public class ReservaService(
         Models.Vehiculo vehiculo,
         string tipoEvento)
     {
-        var evento = new ReservaEvento
+        var evento = new Entities.Cassandra.ReservaEvento
         {
             EventoId = Guid.NewGuid(),
             ReservaId = reserva.Id,
@@ -319,7 +318,7 @@ public class ReservaService(
             TipoEvento = tipoEvento,
             FechaEvento = DateTime.UtcNow,
             VehiculoId = vehiculo.Id!,
-            Modelo = vehiculo.Modelo,
+            Modelo = vehiculo.Modelo!,
             Categoria = vehiculo.categoria.ToString(),
             Polizas = reserva.Lineas
                 .Where(l => l.Tipo == TipoLinea.Poliza)
@@ -474,9 +473,7 @@ public class ReservaService(
         long id,
         CancellationToken ct = default)
     {
-        _logger.LogDebug(
-            "[SERVICE-GET] Buscando reserva con ID {Id}.",
-            id);
+        _logger.LogDebug("[SERVICE-GET] Buscando reserva con ID {Id}.", id);
 
         var response = await _repository.GetByIdAsync(id, ct);
 

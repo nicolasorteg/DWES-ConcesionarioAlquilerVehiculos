@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;

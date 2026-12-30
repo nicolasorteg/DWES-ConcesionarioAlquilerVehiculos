@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Services.Email;
 using Serilog;
 
 [ExcludeFromCodeCoverage]

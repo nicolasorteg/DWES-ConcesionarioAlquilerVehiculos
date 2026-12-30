@@ -1,11 +1,11 @@
-using APIAlquilerVehiculos.GraphQL.Dtos;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Services.Admin;
+using WebAlquilerVehiculos.GraphQL.Dtos;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Services.Admin;
 using HotChocolate;
 using HotChocolate.Authorization;
 using HotChocolate.Types;
 
-namespace APIAlquilerVehiculos.GraphQL;
+namespace WebAlquilerVehiculos.GraphQL;
 
 /// <summary>
 /// Query GraphQL de administración (RF-41). Solo lectura: ninguna escritura se hace por GraphQL (RF-42).

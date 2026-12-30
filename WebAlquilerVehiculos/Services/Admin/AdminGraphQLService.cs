@@ -1,11 +1,10 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.GraphQL.Dtos;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.GraphQL.Dtos;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Services.Admin;
+namespace WebAlquilerVehiculos.Services.Admin;
 
 /// <summary>
 /// Implementación de <see cref="IAdminGraphQLService"/>.

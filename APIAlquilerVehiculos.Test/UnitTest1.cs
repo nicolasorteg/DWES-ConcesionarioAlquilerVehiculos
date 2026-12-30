@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test;
+namespace WebAlquilerVehiculos.Test;
 
 public class Tests
 {

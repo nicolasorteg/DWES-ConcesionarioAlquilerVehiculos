@@ -1,8 +1,8 @@
 using System.Net;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Errors.Reservas;
+namespace WebAlquilerVehiculos.Errors.Reservas;
 
 public static class ReservaErrors
 {

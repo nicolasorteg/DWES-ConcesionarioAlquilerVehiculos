@@ -2,14 +2,14 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Repositories.Marcas;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Repositories.Marcas;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Repositories.Marcas;
+namespace WebAlquilerVehiculos.Test.Repositories.Marcas;
 
 [TestFixture]
 [NonParallelizable]

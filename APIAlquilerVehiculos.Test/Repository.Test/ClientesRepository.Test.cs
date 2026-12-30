@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.Repositories.Clientes;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Repositories.Clientes;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Repository.Test;
+namespace WebAlquilerVehiculos.Test.Repository.Test;
 
 [TestFixture]
 public class ClientesRepositoryTest

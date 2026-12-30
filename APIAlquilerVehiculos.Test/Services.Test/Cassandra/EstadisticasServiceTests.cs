@@ -10,14 +10,14 @@ using NUnit.Framework;
 using Microsoft.Extensions.Logging.Abstractions;
 using Testcontainers.Cassandra;
 
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Repositories;
-using APIAlquilerVehiculos.Repositories.Vehiculos;
-using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
-using APIAlquilerVehiculos.Configuration.Initializers;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Repositories;
+using WebAlquilerVehiculos.Repositories.Vehiculos;
+using WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
+using WebAlquilerVehiculos.Configuration.Initializers;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Cassandra;
+namespace WebAlquilerVehiculos.Test.Services.Test.Cassandra;
 
 [TestFixture]
 public class EstadisticasServiceTests

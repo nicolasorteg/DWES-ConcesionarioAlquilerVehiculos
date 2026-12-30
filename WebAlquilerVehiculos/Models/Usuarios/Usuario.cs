@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using WebAlquilerVehiculos.Models.Usuarios;
+using Microsoft.AspNetCore.Identity;
 
-namespace APIAlquilerVehiculos.Models.Usuarios;
+namespace WebAlquilerVehiculos.Models.Usuarios;
 
 /// <summary>
 /// Representa un usuario de la API.

@@ -1,11 +1,11 @@
 ﻿using System.Linq.Expressions;
-using APIAlquilerVehiculos.Dtos.Cientes;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Dtos.Cientes;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.EntityFrameworkCore;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Repositories.Clientes;
+namespace WebAlquilerVehiculos.Repositories.Clientes;
 
 public class ClienteRepository(AppDbContext db) : IClienteRepository
 {

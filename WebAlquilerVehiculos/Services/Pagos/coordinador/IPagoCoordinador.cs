@@ -1,5 +1,5 @@
-using APIAlquilerVehiculos.DTOs.Pagos;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.DTOs.Pagos;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
 /// <summary>

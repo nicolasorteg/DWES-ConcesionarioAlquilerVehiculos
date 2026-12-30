@@ -1,7 +1,7 @@
-using APIAlquilerVehiculos.Models.Reservas;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
+using WebAlquilerVehiculos.Models;
 
 public class FacturaPdfDocument : IDocument
 {

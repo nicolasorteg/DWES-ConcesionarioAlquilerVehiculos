@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Models;
+﻿using WebAlquilerVehiculos.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Entities.FluentApi;
+namespace WebAlquilerVehiculos.Entities.FluentApi;
 
 public static class ParteConfig
 {

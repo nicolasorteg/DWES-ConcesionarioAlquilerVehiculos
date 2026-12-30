@@ -1,9 +1,9 @@
 ﻿using System.Runtime.InteropServices.JavaScript;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.ratings.models;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.ratings.models;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.ratings.repository;
+namespace WebAlquilerVehiculos.ratings.repository;
 
 public class RepositoryValoracion: IRepository<Valoracion,string>
 {

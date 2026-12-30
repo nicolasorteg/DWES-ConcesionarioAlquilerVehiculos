@@ -1,10 +1,10 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Usuarios;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace APIAlquilerVehiculos.Seed;
+namespace WebAlquilerVehiculos.Seed;
 
 public static class UserRoleSeeder { 
     

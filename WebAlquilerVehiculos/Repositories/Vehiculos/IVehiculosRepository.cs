@@ -1,12 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Enums;
+﻿using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 
-namespace APIAlquilerVehiculos.Repositories.Vehiculos;
+namespace WebAlquilerVehiculos.Repositories.Vehiculos;
 
 /// <summary>
 /// Define la interfaz para el repositorio de vehículos,

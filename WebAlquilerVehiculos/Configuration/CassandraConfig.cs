@@ -1,5 +1,5 @@
 
-namespace APIAlquilerVehiculos.Configuration;
+namespace WebAlquilerVehiculos.Configuration;
 public class CassandraConfig
 {
     public string ContactPoint { get; set; } = "127.0.0.1";

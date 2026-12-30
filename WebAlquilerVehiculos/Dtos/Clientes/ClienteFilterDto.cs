@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace APIAlquilerVehiculos.Dtos.Cientes;
+namespace WebAlquilerVehiculos.Dtos.Cientes;
 
 [SwaggerSchema(Description = "Filtros para obtener una lista de cientes")]
 public record ClienteFilterDto

@@ -1,4 +1,4 @@
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
 /// <summary>

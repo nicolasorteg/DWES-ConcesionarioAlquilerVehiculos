@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace APIAlquilerVehiculos.Extensions.Atributos;
+namespace WebAlquilerVehiculos.Extensions.Atributos;
 
 public class ValidateOficeHourAtrivute() : TypeFilterAttribute(typeof(ValidateOficeHoursExtension));

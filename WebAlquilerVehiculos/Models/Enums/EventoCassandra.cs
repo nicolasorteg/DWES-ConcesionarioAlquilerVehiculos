@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Models.Cassandra.Enums;
+using WebAlquilerVehiculos.Models.Cassandra.Enums;
 
-namespace APIAlquilerVehiculos.Models.Cassandra;
+namespace WebAlquilerVehiculos.Models.Cassandra;
 
 /// <summary>
 /// Representa un evento importante ocurrido en el negocio.

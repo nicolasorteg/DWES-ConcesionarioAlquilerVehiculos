@@ -1,8 +1,8 @@
 using System.Net;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.storage;
+namespace WebAlquilerVehiculos.storage;
 
 /// <summary>
 /// Implementación concreta del servicio de almacenamiento de archivos utilizando el sistema de archivos local del servidor.

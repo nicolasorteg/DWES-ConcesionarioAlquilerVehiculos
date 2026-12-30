@@ -1,6 +1,6 @@
 ﻿using Swashbuckle.AspNetCore.Annotations;
 
-namespace APIAlquilerVehiculos.Dtos.Cientes;
+namespace WebAlquilerVehiculos.Dtos.Cientes;
 
 [SwaggerSchema(Description = "Datos del cliente.")]
 public record ClienteDto (

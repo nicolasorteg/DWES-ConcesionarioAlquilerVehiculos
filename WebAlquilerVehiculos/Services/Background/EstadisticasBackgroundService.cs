@@ -1,9 +1,9 @@
 
 using System.Diagnostics.CodeAnalysis;
-using APIAlquilerVehiculos.Services.Cassandra.Estadisticas;
+using WebAlquilerVehiculos.Services.Cassandra.Estadisticas;
 using Serilog;
 
-namespace APIAlquilerVehiculos.Services.Cassandra;
+namespace WebAlquilerVehiculos.Services.Cassandra;
 
 [ExcludeFromCodeCoverage]
 public class EstadisticasBackgroundService(

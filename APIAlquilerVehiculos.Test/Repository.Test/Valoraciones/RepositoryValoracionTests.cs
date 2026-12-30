@@ -1,19 +1,19 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Imagenes;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Models.Usuarios;
-using APIAlquilerVehiculos.ratings.models;
-using APIAlquilerVehiculos.ratings.repository;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Models.Imagenes;
+using WebAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models.Usuarios;
+using WebAlquilerVehiculos.ratings.models;
+using WebAlquilerVehiculos.ratings.repository;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using Testcontainers.PostgreSql;
 
-namespace APIAlquilerVehiculos.Test.Repository.Test.Valoraciones;
+namespace WebAlquilerVehiculos.Test.Repository.Test.Valoraciones;
 
 /// <summary>
 /// Tests de integración de <see cref="RepositoryValoracion"/> contra PostgreSQL (Testcontainers).

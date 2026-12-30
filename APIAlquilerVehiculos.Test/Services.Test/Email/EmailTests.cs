@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Configuration;
-using APIAlquilerVehiculos.Dtos.Email;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Services.Email;
+using WebAlquilerVehiculos.Configuration;
+using WebAlquilerVehiculos.Dtos.Email;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Services.Email;
 using CSharpFunctionalExtensions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -13,7 +13,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Services.Test.Email;
+namespace WebAlquilerVehiculos.Test.Services.Test.Email;
 
 /// <summary>
 /// Tests de <see cref="EmailTemplates"/> y de las extensiones de <see cref="TemplatesGeneratorForReserva"/>.

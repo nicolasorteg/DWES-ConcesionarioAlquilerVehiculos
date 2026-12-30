@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 
-namespace APIAlquilerVehiculos.Errors.Pagos;
+namespace WebAlquilerVehiculos.Errors.Pagos;
 
 public static class PagoErrors
 {

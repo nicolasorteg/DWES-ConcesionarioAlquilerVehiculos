@@ -1,6 +1,6 @@
-using APIAlquilerVehiculos.Models.Reservas;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Repositories.Pagos;
+namespace WebAlquilerVehiculos.Repositories.Pagos;
 
 public interface IPagoRepository
 {

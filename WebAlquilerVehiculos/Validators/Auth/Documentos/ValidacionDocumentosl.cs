@@ -1,7 +1,7 @@
 
 using System.Text.RegularExpressions;
 
-namespace APIAlquilerVehiculos.Validators.Auth.Documentos;
+namespace WebAlquilerVehiculos.Validators.Auth.Documentos;
 
 /// <summary>
 /// Contiene las validaciones de los documentos de identidad.

@@ -1,4 +1,4 @@
-﻿namespace APIAlquilerVehiculos.Dtos.Trabajadores;
+﻿namespace WebAlquilerVehiculos.Dtos.Trabajadores;
 
 /// <summary>
 /// Dto de salida de un trabajador

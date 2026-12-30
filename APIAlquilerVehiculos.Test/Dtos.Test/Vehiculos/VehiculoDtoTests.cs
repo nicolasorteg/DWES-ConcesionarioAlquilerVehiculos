@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 
-namespace APIAlquilerVehiculos.Test.Dtos.Test.Vehiculos;
+namespace WebAlquilerVehiculos.Test.Dtos.Test.Vehiculos;
 
 [TestFixture]
 public class VehiculoDtoTests
@@ -118,14 +118,14 @@ public class VehiculoDtoTests
         MarcaId = 1,
         Modelo = "Corolla",
         Acriss = "CBMR",
-        Categoria = APIAlquilerVehiculos.Models.Enums.CategoriaEnum.Hatchback,
+        Categoria = WebAlquilerVehiculos.Models.Enums.CategoriaEnum.Hatchback,
         ConcesionarioId = 1,
         Color = "Azul",
-        Combustible = APIAlquilerVehiculos.Models.Enums.CombustibleEnum.Diesel,
+        Combustible = WebAlquilerVehiculos.Models.Enums.CombustibleEnum.Diesel,
         Maletero = 420,
         NumeroPlazas = 5,
         Autonomia = 650,
-        Estado = APIAlquilerVehiculos.Models.Enums.EstadoEnum.Disponible,
+        Estado = WebAlquilerVehiculos.Models.Enums.EstadoEnum.Disponible,
         PrecioPorDia = 75.50,
         UltimaRevision = DateTime.UtcNow,
         Activo = true

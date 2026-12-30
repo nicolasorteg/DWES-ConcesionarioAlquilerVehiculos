@@ -1,7 +1,7 @@
-﻿using APIAlquilerVehiculos.Dtos.Trabajadores;
-using APIAlquilerVehiculos.Models.Usuarios;
+﻿using WebAlquilerVehiculos.Dtos.Trabajadores;
+using WebAlquilerVehiculos.Models.Usuarios;
 
-namespace APIAlquilerVehiculos.Mappers;
+namespace WebAlquilerVehiculos.Mappers;
 
 public static class TrabajadorMapper
 {

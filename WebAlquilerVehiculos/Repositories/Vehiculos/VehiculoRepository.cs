@@ -1,10 +1,10 @@
-using APIAlquilerVehiculos.Entities;
-using APIAlquilerVehiculos.Models;
-using APIAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Entities;
+using WebAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
-namespace APIAlquilerVehiculos.Repositories.Vehiculos;
+namespace WebAlquilerVehiculos.Repositories.Vehiculos;
 
 /// <summary>
 /// Repositorio de Vehículos repository, acede a la base de datos desde el _context y gestiona la persistencia de datos

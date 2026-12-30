@@ -1,7 +1,7 @@
 
-using APIAlquilerVehiculos.Models;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Repositories.Marcas;
+namespace WebAlquilerVehiculos.Repositories.Marcas;
 
 /// <summary>
 /// Define la interfaz para el repositorio de marcas,

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
-namespace APIAlquilerVehiculos.Dtos.Auth;
+namespace WebAlquilerVehiculos.Dtos.Auth;
 
 public record RecuperarContrasenaDto(
     

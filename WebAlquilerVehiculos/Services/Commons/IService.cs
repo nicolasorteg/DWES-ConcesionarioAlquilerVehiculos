@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using APIAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Errors.Common;
 using CSharpFunctionalExtensions;
 
-namespace APIAlquilerVehiculos.Services.Commons;
+namespace WebAlquilerVehiculos.Services.Commons;
 
 public interface IService<TCreate,TUpdate,TResponse,TId>
 {

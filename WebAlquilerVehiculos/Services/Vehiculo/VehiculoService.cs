@@ -1,17 +1,18 @@
 ﻿using System.Net;
-using APIAlquilerVehiculos.Dtos.Vehiculo;
-using APIAlquilerVehiculos.Errors.Common;
-using APIAlquilerVehiculos.Extensions;
-using APIAlquilerVehiculos.Mappers.Vehiculos;
-using APIAlquilerVehiculos.Models.Enums;
-using APIAlquilerVehiculos.Models.Reservas;
-using APIAlquilerVehiculos.Repositories.ImagenRepository;
-using APIAlquilerVehiculos.Repositories.Marcas;
-using APIAlquilerVehiculos.Repositories.Taller;
-using APIAlquilerVehiculos.Repositories.Vehiculos;
+using WebAlquilerVehiculos.Dtos.Vehiculo;
+using WebAlquilerVehiculos.Errors.Common;
+using WebAlquilerVehiculos.Extensions;
+using WebAlquilerVehiculos.Mappers.Vehiculos;
+using WebAlquilerVehiculos.Models.Enums;
+using WebAlquilerVehiculos.Repositories.ImagenRepository;
+using WebAlquilerVehiculos.Repositories.Marcas;
+using WebAlquilerVehiculos.Repositories.Taller;
+using WebAlquilerVehiculos.Repositories.Vehiculos;
 using CSharpFunctionalExtensions;
+using WebAlquilerVehiculos.Reservas;
+using WebAlquilerVehiculos.Models;
 
-namespace APIAlquilerVehiculos.Services.Vehiculo;
+namespace WebAlquilerVehiculos.Services.Vehiculo;
 
 public class VehiculoService : IVehiculoService
 {
